@@ -14,6 +14,11 @@
   .logos { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin: 0 0 26px; }
   .marks { display: flex; flex-direction: column; align-items: flex-start; gap: 17px; }
   .marks img { display: block; width: auto; }
+  .marks a { display: block; }
+  .lablink { font-size: 15px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .event { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 14px; }
+  .event img { display: block; height: 46px; width: auto; }
+  .event span { font-size: 16px; font-weight: 600; }
   .uh { height: 34px; }
   .sail { height: 27px; }
   .grantee { display: flex; align-items: flex-start; gap: 3px; }
@@ -56,6 +61,7 @@
   @media (min-width: 640px) {
     h1 { font-size: 34px; } header { padding: 32px 28px 34px; } main { padding: 28px 28px 48px; }
     .uh { height: 44px; } .sail { height: 35px; } .marks { gap: 22px; } .grantee img { height: 97px; }
+    .event img { height: 58px; } .event span { font-size: 18px; }
     .credits { padding: 20px 28px 36px; }
     .links a { display: flex; gap: 16px; align-items: baseline; padding: 13px 0; }
     .links .k { flex: 0 0 120px; font-size: 16px; }
@@ -71,15 +77,21 @@
   <div class="wrap">
     <div class="logos">
       <div class="marks">
-        <img class="uh" src="uh.svg" width="172" height="35" alt="University of Houston">
-        <img class="sail" src="sail.png" width="164" height="27" alt="Structures and Artificial Intelligence Lab (SAIL)">
+        <a href="https://www.uh.edu/"><img class="uh" src="uh.svg" width="172" height="35" alt="University of Houston"></a>
+        <a href="https://sail.cive.uh.edu/"><img class="sail" src="sail.png" width="164" height="27"
+           alt="Structures and Artificial Intelligence Lab (SAIL)"></a>
+        <a class="lablink" href="https://sail.cive.uh.edu/">sail.cive.uh.edu</a>
       </div>
       <div class="grantee">
         <a class="ast" href="#nasa-disclaimer" aria-label="NASA disclaimer">*</a>
         <img src="nasa_grantee.png" width="65" height="74" alt="NASA Grantee">
       </div>
     </div>
-    <p class="kicker">AGU26 poster IN13C-2669</p>
+    <div class="event">
+      <a href="https://www.agu.org/annual-meeting"><img src="agu26.png" width="158" height="46"
+         alt="AGU Annual Meeting, 7 to 11 December 2026, San Francisco, CA"></a>
+      <span>Poster IN13C-2669</span>
+    </div>
     <h1>CASE: Learning Caption-Aligned SAR Encodings for Generalized Semantics</h1>
     <p class="authors">Anurag Nihal<sup>1</sup>, Deepank Singh<sup>1</sup>, Vedhus Hoskere<sup>1,2</sup></p>
     <p class="aff"><sup>1</sup>Civil and Environmental Engineering, <sup>2</sup>Electrical and Computer Engineering,
