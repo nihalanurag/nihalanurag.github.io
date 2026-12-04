@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASE poster, AGU26 IN13C-2669</title>
+<meta name="description" content="One SAR encoder, robust to speckle and grounded in radar-observable captions, that needs only SAR at inference.">
+<style>
+  :root { --red: #c8102e; --ink: #1a1a1a; --muted: #1a1a1a; --line: #d5d3cd; --bg: #f2f1ee; --card: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+  header { background: var(--red); color: #fff; padding: 28px 20px 26px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .kicker { margin: 0 0 8px; font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+  h1 { margin: 0 0 12px; font-size: 27px; line-height: 1.2; font-weight: 600; }
+  .authors { margin: 0; font-size: 17px; font-weight: 600; }
+  .aff { margin: 2px 0 0; font-size: 15px; }
+  main { padding: 20px 20px 36px; }
+  .summary { margin: 0 0 18px; font-size: 18px; }
+  h2 { margin: 28px 0 12px; font-size: 20px; font-weight: 600; }
+  .fig { margin: 0; }
+  .fig a { display: block; background: #ffffff; border: 1px solid var(--line); padding: 10px 8px; }
+  .fig img { display: block; width: 100%; height: auto; }
+  .fig figcaption { margin: 10px 0 0; font-size: 15.5px; }
+  .poster { display: block; background: var(--card); border: 1px solid var(--line); padding: 8px; }
+  .poster img { display: block; width: 100%; height: auto; }
+  .btn { display: block; margin: 12px 0 0; padding: 14px 18px; background: var(--red); color: #fff;
+          font-weight: 600; text-align: center; text-decoration: none; }
+  .btn:hover, .btn:focus-visible { background: #a50d26; }
+  .when { margin: 14px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15.5px; }
+  .when li { margin: 3px 0; }
+  .when strong { color: var(--ink); font-weight: 600; }
+  .card { background: var(--card); border-top: 3px solid var(--ink); padding: 14px 0 4px; margin: 0 0 18px; }
+  .card h3 { margin: 0; font-size: 18px; font-weight: 600; }
+  .role { margin: 2px 0 10px; color: var(--muted); font-size: 15px; }
+  .links { margin: 0; padding: 0; list-style: none; }
+  .links li { border-top: 1px solid var(--line); }
+  .links a { display: block; padding: 11px 0 12px; color: inherit; text-decoration: none; }
+  .links .k { display: block; font-size: 14px; font-weight: 600; color: var(--red); }
+  .links .v { display: block; overflow-wrap: anywhere; color: var(--ink); }
+  .links a:hover .v, .links a:focus-visible .v { text-decoration: underline; }
+  a:focus-visible { outline: 3px solid #1f5fa8; outline-offset: 2px; }
+  .note { margin: 22px 0 0; color: var(--muted); font-size: 14px; }
+  @media (min-width: 640px) {
+    h1 { font-size: 34px; } header { padding: 40px 28px 34px; } main { padding: 28px 28px 48px; }
+    .links a { display: flex; gap: 16px; align-items: baseline; padding: 13px 0; }
+    .links .k { flex: 0 0 120px; font-size: 16px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #ececea; --muted: #ececea; --line: #3a3a38; --bg: #171716; --card: #222221; }
+    .links .k { color: #ff6b81; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">AGU26 poster IN13C-2669</p>
+    <h1>CASE: Learning Caption-Aligned SAR Encodings for Generalized Semantics</h1>
+    <p class="authors">Anurag Nihal, Deepank Singh, Vedhus Hoskere</p>
+    <p class="aff">University of Houston</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <p class="summary">One SAR encoder, robust to speckle and grounded in radar-observable captions, that needs only SAR at inference.</p>
+
+    <h2>Architecture overview</h2>
+    <figure class="fig">
+      <a href="overview.svg"><img src="overview.svg" width="444" height="174"
+           alt="Architecture overview. A SAR image goes into the CASE encoder, pretrained with ROCA and SCAR, and into the vision encoder of a vision-language model. CASE features go directly to classification and segmentation. For SAR VQA and captioning, CAFM (cross attention, a scale gamma and shift beta, and feature modulation) passes them to the language decoder, which is finetuned with LoRA."></a>
+      <figcaption>CASE is pretrained with SCAR and ROCA. The same encoder serves classification and segmentation directly,
+        and SAR VQA and captioning through CAFM in a vision-language model.</figcaption>
+    </figure>
+
+    <h2>Poster</h2>
+    <a class="poster" href="AGU26_CASE_Poster.pdf">
+      <img src="poster.jpg" width="1800" height="1800"
+           alt="The poster: why radar images are hard to interpret, how CASE is pretrained, how CAFM plugs it into a vision-language model, captioning results, examples, classification and segmentation results, a roadmap toward disaster damage assessment, and takeaways.">
+    </a>
+    <a class="btn" href="AGU26_CASE_Poster.pdf">Open the full poster (PDF, 1.1 MB)</a>
+    <ul class="when">
+      <li><strong>Monday, 7 December 2026, 14:15 to 17:45 PST</strong></li>
+      <li>Poster Hall (Hall ABC), Moscone South, San Francisco</li>
+      <li>Session IN13C: AI Foundation Models for Earth, Space, and Planetary Sciences II</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <section class="card">
+      <h3>Anurag Nihal</h3>
+      <p class="role">Presenter, University of Houston</p>
+      <ul class="links">
+        <li><a href="mailto:anihal@cougarnet.uh.edu"><span class="k">Email</span><span class="v">anihal@cougarnet.uh.edu</span></a></li>
+        <li><a href="https://www.linkedin.com/in/nihalanurag"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/nihalanurag</span></a></li>
+        <li><a href="https://nihalanurag.github.io"><span class="k">Website</span><span class="v">nihalanurag.github.io</span></a></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>Structures and Artificial Intelligence Lab (SAIL)</h3>
+      <p class="role">University of Houston</p>
+      <ul class="links">
+        <li><a href="https://sail.cive.uh.edu/"><span class="k">Lab website</span><span class="v">sail.cive.uh.edu</span></a></li>
+        <li><a href="https://www.linkedin.com/company/structures-and-artificial-intelligence-lab-houston"><span class="k">Lab LinkedIn</span><span class="v">SAIL on LinkedIn</span></a></li>
+      </ul>
+    </section>
+
+    <p class="note">Listed in the AGU26 program as &ldquo;Pretraining a Text-Aligned SAR-Specific (TASS) Vision Encoder for Diverse Semantic Interpretation Tasks&rdquo;. TASS is named CASE in the poster.</p>
+  </div>
+</main>
+</body>
+</html>
