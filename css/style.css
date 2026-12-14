@@ -1,582 +1,115 @@
-/* ===== Base Font & Scroll ===== */
-html {
-    font-family: 'Ubuntu Mono', monospace;
-    scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
-}
-
-::selection {
-    background: rgba(0, 102, 204, 0.25);
-}
-
-/* ===== Skip Link (accessibility) ===== */
-.skip-link {
-    position: absolute;
-    top: -100%;
-    left: 0;
-    padding: 0.5rem 1rem;
-    background: var(--accent, #0066cc);
-    color: #fff;
-    z-index: 200;
-    font-size: 0.9rem;
-}
-
-.skip-link:focus {
-    top: 0;
-}
-
-/* ===== Magnifier Lens ===== */
-.magnifier-lens {
-    display: none;
-    position: fixed;
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    border: 3px solid var(--accent, #0066cc);
-    pointer-events: none;
-    z-index: 9999;
-    overflow: hidden;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
-    background: var(--bg-color, #fff);
-}
-
-.magnifier-lens.active {
-    display: block;
-}
-
-.magnifier-toggle {
-    cursor: pointer;
-    font-size: 1.1rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    display: inline-flex;
-    align-items: center;
-}
-
-.magnifier-toggle.active {
-    background: var(--accent, #0066cc);
-    color: #fff;
-}
-
-/* ===== Sticky Navigation ===== */
-.site-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--bg-color, #fff);
-    border-bottom: 2px solid var(--border, #e0e0e0);
-    padding: 0.5rem 0;
-}
-
-.site-nav .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 1rem;
-}
-
-.nav-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.nav-name {
-    font-weight: 700;
-    font-size: 1.25rem;
-    text-decoration: none;
-    color: inherit;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-}
-
-.nav-links a {
-    text-decoration: none;
-    font-size: 0.95rem;
-    color: inherit;
-    opacity: 0.8;
-}
-
-.nav-links a:hover {
-    opacity: 1;
-}
-
-.nav-tagline {
-    font-size: 0.8rem;
-    opacity: 0.6;
-    margin-top: 0.15rem;
-    letter-spacing: 0.02em;
-}
-
-.theme-toggle {
-    cursor: pointer;
-    font-size: 1.1rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-}
-
-/* ===== Global ===== */
-.container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-}
-
-.section {
-    padding: 1.5rem 0 0;
-}
-
-/* ===== Page Layout — Sticky Sidebar ===== */
-.page-layout {
-    display: flex;
-    gap: 2.5rem;
-    align-items: flex-start;
-}
-
-.sidebar {
-    position: sticky;
-    top: 5rem;
-    width: 200px;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    padding-top: 2rem;
-}
-
-.sidebar .photo-placeholder {
-    width: 160px;
-    height: 160px;
-    font-size: 3rem;
-}
-
-.profile-photo {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--border, #e0e0e0);
-}
-
-.sidebar-links {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.25rem;
-}
-
-.content {
-    flex: 1;
-    min-width: 0;
-}
-
-.content h1 {
-    margin: 2rem 0 0.5rem;
-}
-
-.hero-bio {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin: 0 0 0.75rem;
-    opacity: 0.9;
-}
-
-.org-logos {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
-}
-
-.org-logo {
-    height: auto;
-    width: 180px;
-    max-height: 80px;
-    object-fit: contain;
-    opacity: 0.85;
-    transition: opacity 0.2s;
-}
-
-.org-logo:hover {
-    opacity: 1;
-}
-
-/* SAIL logo is white — invert to black in light mode */
-.org-logo[alt="SAIL Lab"] {
-    filter: invert(1);
-}
-[data-theme="dark"] .org-logo[alt="SAIL Lab"] {
-    filter: none;
-}
-
-/* GeoAI logo is dark — invert to white in dark mode */
-[data-theme="dark"] .org-logo[alt="GeoAI4Cities Lab"] {
-    filter: invert(1);
-}
-
-/* IISER logo is dark — invert in dark mode */
-[data-theme="dark"] .edu-logo[alt="IISER Bhopal"] {
-    filter: invert(1);
-}
-
-/* Education items with logo on right */
-.edu-item {
-    align-items: center;
-}
-
-.edu-text {
-    flex: 1;
-}
-
-.edu-logo {
-    width: 200px;
-    height: auto;
-    object-fit: contain;
-    flex-shrink: 0;
-    margin-left: 1.5rem;
-    opacity: 0.85;
-}
-
-/* UH logo has dark red — boost brightness in dark mode */
-[data-theme="dark"] .edu-logo[alt="UH"] {
-    filter: brightness(1.5);
-}
-
-.hero-emails {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
-    margin-bottom: 0.75rem;
-}
-
-.email-scramble {
-    font-size: 0.85rem;
-}
-
-.email-label {
-    font-weight: 600;
-}
-
-.email-text {
-    font-family: monospace;
-    opacity: 0.7;
-}
-
-.unscramble-link {
-    font-size: 0.75rem;
-    cursor: pointer;
-    margin-left: 0.25rem;
-}
-
-.hero-interests {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0 0 1.5rem;
-}
-
-.link-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    text-decoration: none;
-    font-size: 0.85rem;
-    cursor: pointer;
-}
-
-.link-badge svg {
-    flex-shrink: 0;
-}
-
-/* ===== Sub-sections with geometric accents ===== */
-.subsection {
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--border, #e0e0e0);
-}
-
-.subsection-title {
-    font-size: 1.1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: 1rem;
-    padding-left: 0.75rem;
-    border-left: 3px solid var(--accent, #0066cc);
-}
-
-/* Timeline items */
-.timeline-item {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-    align-items: flex-start;
-}
-
-.timeline-item p {
-    margin: 0.15rem 0;
-    font-size: 0.92rem;
-    opacity: 0.85;
-}
-
-.year-badge {
-    font-family: monospace;
-    font-size: 0.78rem;
-    white-space: nowrap;
-    margin-top: 0.2rem;
-}
-
-/* Awards */
-.awards-list {
-    list-style: none;
-    padding: 0;
-}
-
-.awards-list li {
-    margin-bottom: 0.6rem;
-    font-size: 0.92rem;
-}
-
-/* Skills */
-.skills-group {
-    margin-bottom: 1rem;
-}
-
-.skills-group h4 {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    opacity: 0.65;
-    margin-bottom: 0.4rem;
-}
-
-.skills-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-}
-
-/* ===== Research Graph ===== */
-.research-graph-container {
-    position: relative;
-    width: 100%;
-    min-height: 600px;
-    border: 1px solid var(--border, #e0e0e0);
-    border-radius: 6px;
-    overflow: hidden;
-}
-
-.graph-link {
-    stroke: #999;
-}
-
-.graph-label {
-    font-family: 'Ubuntu Mono', monospace;
-    fill: #222;
-    pointer-events: none;
-}
-
-.graph-node {
-    cursor: pointer;
-}
-
-.graph-tooltip {
-    position: fixed;
-    padding: 0.5rem 0.75rem;
-    background: var(--bg-color, #fff);
-    border: 1px solid var(--border, #e0e0e0);
-    border-radius: 4px;
-    font-size: 0.8rem;
-    line-height: 1.4;
-    pointer-events: none;
-    z-index: 9999;
-    max-width: 250px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-}
-
-[data-theme="dark"] .graph-tooltip {
-    background: #222;
-    border-color: #444;
-}
-
-.graph-legend {
-    display: flex;
-    gap: 1.25rem;
-    margin-bottom: 0.75rem;
-    font-size: 0.82rem;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-}
-
-.legend-dot {
-    width: 12px;
-    height: 12px;
-    min-width: 12px;
-    min-height: 12px;
-    border-radius: 50%;
-    display: inline-block;
-}
-
-.legend-mine { background-color: #cc4400 !important; }
-.legend-project { background-color: #0066cc !important; }
-.legend-related { background-color: #888 !important; }
-
-/* ===== Section Heading ===== */
-.section-heading {
-    font-size: 1.5rem;
-    margin-bottom: 0;
-    padding-bottom: 0;
-}
-
-/* ===== Publications ===== */
-.pub-item {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-    align-items: flex-start;
-}
-
-.pub-item em {
-    opacity: 0.8;
-}
-
-.pub-links {
-    margin-top: 0.3rem;
-}
-
-.pub-links a {
-    font-size: 0.85rem;
-    margin-right: 0.75rem;
-    font-weight: 600;
-}
-
-/* ===== Project Cards ===== */
-.project-card {
-    margin-bottom: 1.25rem;
-    transition: transform 0.15s ease;
-}
-
-.project-card:hover {
-    transform: translateY(-2px);
-}
-
-.project-figure {
-    margin: 0.75rem 0;
-    text-align: center;
-}
-
-.project-figure img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 4px;
-    border: 1px solid var(--border, #e0e0e0);
-}
-
-.project-figure-row {
-    display: flex;
-    gap: 0.75rem;
-    align-items: flex-start;
-}
-
-.project-figure-row img {
-    flex: 1;
-    min-width: 0;
-}
-
-.project-meta {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
-    flex-wrap: wrap;
-}
-
-.project-guides {
-    font-size: 0.88rem;
-    opacity: 0.7;
-    margin: 0.15rem 0 0;
-}
-
-.project-footer {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-}
-
-.project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-}
-
-/* ===== Responsive: Hero stacks on mobile ===== */
-@media (max-width: 768px) {
-    .page-layout {
-        flex-direction: column;
-        align-items: center;
-    }
-    .sidebar {
-        position: static;
-        width: 100%;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        padding-top: 1rem;
-    }
-    .sidebar-links {
-        flex-direction: row;
-    }
-    .org-logos {
-        flex-direction: row;
-    }
-    .content {
-        text-align: left;
-    }
-    .content h1 {
-        text-align: center;
-    }
-    .hero-interests {
-        justify-content: center;
-    }
-    .hero-emails {
-        justify-content: center;
-    }
-    .timeline-item, .pub-item {
-        flex-direction: column;
-        gap: 0.25rem;
-    }
-}
-
-/* ===== Footer ===== */
-.site-footer {
-    border-top: 2px solid var(--border, #e0e0e0);
-    padding: 1.5rem 0;
-    text-align: center;
-    font-size: 0.85rem;
-    opacity: 0.7;
-    margin-top: 2rem;
-}
-
-.footer-sub {
-    font-size: 0.78rem;
-    margin-top: 0.25rem;
-    opacity: 0.6;
-}
-
-/* ===== Dark Mode Overrides ===== */
-[data-theme="dark"] .site-nav {
-    background: #1a1a1a;
-    border-bottom-color: #333;
-}
-
-[data-theme="dark"] .site-footer {
-    border-top-color: #333;
+/* Plain page: white, near-black text, ordinary blue links, Palatino as in the CV.
+   Colour is used only inside the figures. */
+
+:root { --bg: #ffffff; --fg: #111111; --dim: #555555; --rule: #d8d8d8; --link: #0b57b0; color-scheme: light; }
+[data-theme="dark"] { --bg: #161616; --fg: #e6e6e6; --dim: #a3a3a3; --rule: #383838; --link: #7db4f5; color-scheme: dark; }
+
+/* scroll-padding keeps a heading reached by an in-page link clear of the title bar. */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.2em; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", P052, "TeX Gyre Pagella", serif;
+    font-size: 17px;
+    line-height: 1.55;
+}
+a { color: var(--link); }
+p { margin: 0 0 .9em; }
+img { max-width: 100%; height: auto; }
+
+.page { max-width: 1000px; margin: 0 auto; padding: 0 24px 48px; }
+
+.skip { position: absolute; left: -999em; }
+.skip:focus { position: static; display: inline-block; padding: 6px 24px; }
+
+/* A button that reads as a link. */
+.textlink { font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+
+/* The title bar stays at the top of the window while the page scrolls under it. */
+.top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 20px;
+       padding: 12px 0 11px; margin-bottom: 22px; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+
+h1 { margin: 0; font-size: 1.9em; line-height: 1.2; }
+h2 { margin: 2.4em 0 .7em; padding-bottom: .25em; font-size: 1.25em; border-bottom: 1px solid var(--rule); }
+h3 { margin: 1.6em 0 .2em; font-size: 1em; }
+
+/* ---------- Top: who I am, and the figure ---------- */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
+.who { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+.who img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; flex: none; }
+.role { margin: 4px 0 0; color: var(--dim); line-height: 1.35; }
+.mail { overflow-wrap: anywhere; }
+
+#scene { margin: 0; }
+#scene canvas { display: block; width: 100%; aspect-ratio: 5 / 4; touch-action: pan-y; cursor: grab; }
+#scene canvas.dragging { cursor: grabbing; }
+.scene-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 22px; margin-top: 6px; }
+.scene-tabs button { font: inherit; color: var(--link); background: none; border: 0; padding: 2px 0; cursor: pointer; text-decoration: underline; }
+.scene-tabs button[aria-selected="true"] { color: var(--fg); font-weight: 700; text-decoration: none; cursor: default; }
+#scene figcaption { margin-top: 10px; font-size: .9em; color: var(--dim); }
+#scene figcaption p { margin: 0 0 .35em; }
+.scene-note { min-height: 6.3em; }
+.scene-caption { color: var(--fg); font-style: italic; }
+
+/* ---------- Publications ---------- */
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pub { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 22px; padding: 14px 0; scroll-margin-top: 12px; }
+.pub canvas { display: block; width: 168px; height: 126px; }
+.pub p { margin: 0 0 2px; }
+.pub .t { font-weight: 700; }
+.pub .about { margin-top: 5px; font-size: .93em; color: var(--dim); }
+.fig { margin-top: 6px; font-size: .93em; }
+.fig summary { color: var(--link); cursor: pointer; }
+.fig img { display: block; margin-top: 10px; background: #fff; }
+
+/* ---------- Lists ---------- */
+.plain { margin: 0; padding-left: 1.2em; }
+.plain li { margin-bottom: .5em; }
+
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows > li { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 22px; padding: 7px 0; }
+.rows p { margin: 0 0 2px; }
+.when { color: var(--dim); }
+.school { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+
+/* Logos are drawn for one background each. On the other, invert the lightness and turn the hue
+   back, so that black becomes white and red stays red. */
+.logo { display: block; width: auto; flex: none; }
+.logo.uh { height: 30px; }
+.logo.iiserb { height: 34px; }
+.logo.sail { height: 30px; }
+.logo.geoai { height: 52px; }
+.logo.sail, [data-theme="dark"] .logo.iiserb, [data-theme="dark"] .logo.geoai { filter: invert(1) hue-rotate(180deg); }
+[data-theme="dark"] .logo.sail { filter: none; }
+
+.foot { margin-top: 3.2em; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--dim); font-size: .9em; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.foot p { margin: 0; }
+.labs { display: flex; align-items: center; gap: 22px; }
+
+/* The second sensor under the cursor needs a cursor. */
+@media (hover: none) { .mouse { display: none; } }
+
+/* Without JavaScript there is nothing to draw the figures with, so they give up their space. */
+html:not(.js) #scene, html:not(.js) .pub canvas { display: none; }
+html:not(.js) .intro, html:not(.js) .pub { grid-template-columns: minmax(0, 1fr); }
+
+@media (max-width: 760px) {
+    body { font-size: 16px; }
+    .page { padding: 0 16px 40px; }
+    html { scroll-padding-top: 5.6em; }
+    .top { padding: 8px 0 7px; margin-bottom: 16px; }
+    .top nav { gap: 0 16px; }
+    .intro { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .scene-note { min-height: 9.5em; }
+    .pub { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
+    .pub canvas { width: 112px; height: 84px; }
+    .rows > li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 9px 0; }
+    .school { align-items: flex-start; flex-direction: column; gap: 8px; }
+}
+
+/* On a phone the bar is two rows: the name with the light/dark switch opposite it, then the sections. */
+@media (max-width: 480px) {
+    #theme-toggle { position: absolute; top: 8px; right: 0; }
 }

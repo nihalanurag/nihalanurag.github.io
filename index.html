@@ -1,372 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anurag Nihal | PhD Student</title>
-    <meta name="description" content="Anurag Nihal | PhD Student at University of Houston. Deep Learning, Computer Vision, Remote Sensing.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/@knadh/oat/oat.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="https://unpkg.com/@knadh/oat/oat.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-    <script src="js/theme.js" defer></script>
-    <script src="js/research-graph.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anurag Nihal</title>
+<meta name="description" content="Anurag Nihal, PhD student at the University of Houston. Deep learning and computer vision for geospatial data: optical and SAR imagery, LiDAR, street view, UAV and audio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nihalanurag.github.io/">
+<meta property="og:title" content="Anurag Nihal">
+<meta property="og:description" content="PhD student at the University of Houston. Deep learning and computer vision for geospatial data: optical and SAR imagery, LiDAR, street view, UAV and audio.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  document.documentElement.className = 'js';
+  try { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+</script>
+<script src="js/site.js" defer></script>
+<script src="js/scene.js" defer></script>
+<script src="js/hero.js" defer></script>
+<script src="js/thumbs.js" defer></script>
 </head>
 <body>
-    <a href="#about" class="skip-link">Skip to content</a>
-    <nav class="site-nav" role="navigation" aria-label="Main navigation">
-        <div class="container">
-            <div class="nav-top">
-                <a href="#" class="nav-name">Anurag Nihal</a>
-                <div class="nav-links">
-                    <a href="#about">About</a>
-                    <a href="#research">Research</a>
-                    <button class="magnifier-toggle outline" aria-label="Toggle magnifier" title="Toggle magnifier">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    </button>
-                    <button class="theme-toggle outline" aria-label="Toggle dark/light mode" title="Toggle theme">
-                        <span class="theme-icon">&#9789;</span>
-                    </button>
-                </div>
-            </div>
-            <div class="nav-tagline">PhD Student &middot; Deep Learning &middot; Computer Vision &middot; Remote Sensing</div>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page" id="top">
+
+  <header class="top">
+    <a href="#top">Anurag Nihal</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="assets/Anurag_Nihal_CV.pdf">CV</a>
+      <button type="button" class="textlink" id="theme-toggle" hidden>Dark mode</button>
     </nav>
+  </header>
 
-    <div class="magnifier-lens" id="magnifier-lens" aria-hidden="true"></div>
-
-    <main class="container" role="main">
-        <div class="page-layout">
-            <!-- ===== STICKY SIDEBAR ===== -->
-            <aside class="sidebar">
-                <img src="assets/img/profile.jpg" alt="Anurag Nihal" class="profile-photo">
-                <div class="sidebar-links">
-                    <a href="https://github.com/nihalanurag" target="_blank" rel="noopener" title="GitHub" class="badge outline link-badge">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        GitHub
-                    </a>
-                    <a href="https://scholar.google.com/citations?user=s-qIc1AAAAAJ&hl=en" target="_blank" rel="noopener" title="Google Scholar" class="badge outline link-badge">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z"/></svg>
-                        Scholar
-                    </a>
-                    <a href="https://www.linkedin.com/in/nihalanurag" target="_blank" rel="noopener" title="LinkedIn" class="badge outline link-badge">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                        LinkedIn
-                    </a>
-                </div>
-                <div class="org-logos">
-                    <a href="https://sail.cive.uh.edu/" target="_blank" rel="noopener" title="Structures and Artificial Intelligence Lab, UH">
-                        <img src="assets/img/sail-logo.png" alt="SAIL Lab" class="org-logo">
-                    </a>
-                    <a href="https://sites.google.com/iiserb.ac.in/geoai/home" target="_blank" rel="noopener" title="GeoAI4Cities Lab, IISER Bhopal">
-                        <img src="assets/img/geoai4cities-logo.png" alt="GeoAI4Cities Lab" class="org-logo">
-                    </a>
-                </div>
-            </aside>
-
-            <!-- ===== MAIN CONTENT ===== -->
-            <div class="content">
-        <!-- ===== ABOUT SECTION ===== -->
-        <section id="about" class="section">
-                <h1>Anurag Nihal</h1>
-                    <p class="hero-bio">I am a PhD student in <a href="https://www.cive.uh.edu/faculty/hoskere" target="_blank" rel="noopener">Prof. Vedhus Hoskere</a>'s group at the University of Houston (Geosensing Systems Engineering &amp; Sciences). I hold a B.S.-M.S. (Dual Degree) from IISER Bhopal in Data Science &amp; Engineering. My research develops deep learning approaches to solve remote sensing applications. I am currently working on damage captioning and assessment using Vision-Language Models for VHR SAR and Optical imagery. My prior work addressed 3D LiDAR semantic segmentation and unsupervised domain adaptation for urban environments.</p>
-                    <div class="hero-emails">
-                        <div class="email-scramble">
-                            <span class="email-label">Work:</span>
-                            <span class="email-text scramble-item" data-email="anihal@uh.edu"></span>
-                            <a href="#" class="unscramble-link scramble-btn" onclick="return false;">unscramble</a>
-                        </div>
-                        <div class="email-scramble">
-                            <span class="email-label">Personal:</span>
-                            <span class="email-text scramble-item" data-email="anuragatul98@gmail.com"></span>
-                            <a href="#" class="unscramble-link scramble-btn" onclick="return false;">unscramble</a>
-                        </div>
-                    </div>
-                    <div class="hero-interests">
-                        <span class="badge outline">Deep Learning</span>
-                        <span class="badge outline">Computer Vision</span>
-                        <span class="badge outline">GeoAI</span>
-                        <span class="badge outline">Multi-modal Remote Sensing</span>
-                    </div>
-
-            <!-- Education -->
-            <div class="subsection">
-                <h2 class="subsection-title">Education</h2>
-                <div class="timeline-item edu-item">
-                    <span class="badge year-badge">2025 - Present</span>
-                    <div class="edu-text">
-                        <strong>Ph.D. Student</strong>
-                        <p>University of Houston</p>
-                        <p>Geosensing Systems Engineering &amp; Sciences</p>
-                        <p>Advisor: <a href="https://www.cive.uh.edu/faculty/hoskere" target="_blank" rel="noopener">Prof. Vedhus Hoskere</a></p>
-                    </div>
-                    <img src="assets/img/uh-logo.png" alt="UH" class="edu-logo">
-                </div>
-                <div class="timeline-item edu-item">
-                    <span class="badge year-badge">2019 - 2024</span>
-                    <div class="edu-text">
-                        <strong>B.S. - M.S. (Dual Degree)</strong>
-                        <p>Indian Institute of Science Education and Research (IISER) Bhopal</p>
-                        <p>Major in Data Science &amp; Engineering &middot; Minor in Electrical Engineering &amp; Computer Science</p>
-                        <p>Advisor: <a href="https://sites.google.com/view/vaibhavkumar1/home" target="_blank" rel="noopener">Prof. Vaibhav Kumar</a></p>
-                    </div>
-                    <img src="assets/img/iiserb-logo.png" alt="IISER Bhopal" class="edu-logo">
-                </div>
-            </div>
-
-            <!-- Experience -->
-            <div class="subsection">
-                <h2 class="subsection-title">Experience</h2>
-                <div class="timeline-item">
-                    <span class="badge year-badge">2024 - 2025</span>
-                    <div>
-                        <strong>Project Associate-I</strong>
-                        <p>IISER Bhopal &middot; Dept. of Science &amp; Technology (DST) Project</p>
-                        <p>Developed domain-adaptive 3D LiDAR segmentation models to quantify emergency vehicle accessibility in urban areas. Deployed the models for real-time inference on Nvidia Jetson Nano.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <span class="badge year-badge">2023 - 2024</span>
-                    <div>
-                        <strong>Teaching Assistant</strong>
-                        <p>IISER Bhopal</p>
-                        <p>DSE411/611 3D Deep Learning &amp; Applications &middot; DSE316/616 Deep Learning &middot; DSE406/606 Spatial Data Science &amp; Applications</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Awards -->
-            <div class="subsection">
-                <h2 class="subsection-title">Achievements &amp; Awards</h2>
-                <div class="timeline-item">
-                    <span class="badge year-badge">2024</span>
-                    <div><strong>GATE 2024 (Data Science &amp; AI)</strong><p>All India Rank 1047 among 39,000+ candidates (99.7th percentile)</p></div>
-                </div>
-                <div class="timeline-item">
-                    <span class="badge year-badge">2023</span>
-                    <div><strong>TiHAN-IIT Hyderabad EIR Grant</strong><p>M.S. Thesis selected for INR 3,00,000 research funding under the Special Drive Entrepreneur-in-Residence program</p></div>
-                </div>
-                <div class="timeline-item">
-                    <span class="badge year-badge">2022</span>
-                    <div><strong>Chanakya Fellowship</strong><p>Competitive research fellowship awarded by IIT Tirupati Navavishkar I-Hub Foundation for undergraduate researchers</p></div>
-                </div>
-            </div>
-
-            <!-- Technical Skills -->
-            <div class="subsection">
-                <h2 class="subsection-title">Technical Skills</h2>
-                <div class="skills-group">
-                    <h4>Deep Learning &amp; Vision</h4>
-                    <div class="skills-pills">
-                        <span class="badge secondary">PyTorch</span>
-                        <span class="badge secondary">TensorFlow</span>
-                        <span class="badge secondary">OpenCV</span>
-                        <span class="badge secondary">TorchSparse</span>
-                        <span class="badge secondary">MinkowskiEngine</span>
-                    </div>
-                </div>
-                <div class="skills-group">
-                    <h4>Geospatial &amp; Remote Sensing</h4>
-                    <div class="skills-pills">
-                        <span class="badge secondary">GDAL</span>
-                        <span class="badge secondary">ArcGIS</span>
-                        <span class="badge secondary">QGIS</span>
-                    </div>
-                </div>
-                <div class="skills-group">
-                    <h4>Languages &amp; Systems</h4>
-                    <div class="skills-pills">
-                        <span class="badge secondary">Python</span>
-                        <span class="badge secondary">C++</span>
-                        <span class="badge secondary">Linux</span>
-                        <span class="badge secondary">Docker</span>
-                        <span class="badge secondary">Git</span>
-                        <span class="badge secondary">LaTeX</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== RESEARCH & PUBLICATIONS SECTION ===== -->
-        <section id="research" class="section">
-            <h2 class="section-heading">Research &amp; Publications</h2>
-
-            <!-- Research Graph -->
-            <div class="subsection">
-                <h3 class="subsection-title">Research Network</h3>
-                <div class="graph-legend">
-                    <span class="legend-item"><span class="legend-dot legend-mine"></span> My Publications</span>
-                    <span class="legend-item"><span class="legend-dot legend-project"></span> My Projects</span>
-                    <span class="legend-item"><span class="legend-dot legend-related"></span> Related Works</span>
-                </div>
-                <div id="research-graph" class="research-graph-container"></div>
-            </div>
-
-            <!-- Publications -->
-            <div class="subsection">
-                <h3 class="subsection-title">Publications</h3>
-
-                <div class="pub-item">
-                    <span class="badge year-badge">2026</span>
-                    <div>
-                        Deepank Singh, <strong>Anurag Nihal</strong>, Vedhus Hoskere. &ldquo;Excite, Attend and Segment (EASe): Domain-Agnostic Fine-Grained Mask Discovery with Feature Calibration and Self-Supervised Upsampling.&rdquo;
-                        <em>arXiv preprint</em>, 2026.
-                        <div class="pub-links">
-                            <a href="https://doi.org/10.48550/arXiv.2604.00276" target="_blank" rel="noopener">DOI</a>
-                            <a href="https://arxiv.org/abs/2604.00276" target="_blank" rel="noopener">arXiv</a>
-                            <a href="https://ease-project.github.io" target="_blank" rel="noopener">Project</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pub-item">
-                    <span class="badge year-badge">2025</span>
-                    <div>
-                        <strong>Anurag Nihal</strong>, Pyare Lal, Vaibhav Kumar. &ldquo;Urban multi-domain mixing (UMDMix) based unsupervised domain adaptation for LiDAR semantic segmentation.&rdquo;
-                        <em>Neurocomputing</em>, Volume 657, 2025.
-                        <div class="pub-links">
-                            <a href="https://doi.org/10.1016/j.neucom.2025.131526" target="_blank" rel="noopener">DOI</a>
-                            <a href="https://www.sciencedirect.com/science/article/abs/pii/S0925231225021988" target="_blank" rel="noopener">Paper</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pub-item">
-                    <span class="badge year-badge">2024</span>
-                    <div>
-                        <strong>Anurag Nihal</strong>, Vaibhav Kumar. &ldquo;Generation Of Dense Urban Features Using Conditional GAN.&rdquo;
-                        <em>27th International Conference On Pattern Recognition (ICPR 2024)</em>, Workshop on Pattern Recognition in Remote Sensing (PRRS 2024).
-                        <div class="pub-links">
-                            <a href="https://doi.org/10.1007/978-3-031-88217-3_28" target="_blank" rel="noopener">DOI</a>
-                            <a href="https://link.springer.com/chapter/10.1007/978-3-031-88217-3_28" target="_blank" rel="noopener">Paper</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pub-item">
-                    <span class="badge year-badge">2023</span>
-                    <div>
-                        Rishi Gupta, <strong>Anurag Nihal</strong>, Vaibhav Upadhyay. &ldquo;Multi-label Auditory Dataset from Diverse Indian Urban Environments.&rdquo;
-                        <em>Mendeley Data</em>, V1, 2023.
-                        <div class="pub-links">
-                            <a href="https://doi.org/10.17632/4553jk9dvz.1" target="_blank" rel="noopener">DOI</a>
-                            <a href="https://data.mendeley.com/datasets/4553jk9dvz/1" target="_blank" rel="noopener">Dataset</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Research Projects -->
-            <div class="subsection">
-                <h3 class="subsection-title">Research Projects</h3>
-
-                <article class="card project-card">
-                    <header>
-                        <div class="project-meta">
-                            <span class="badge year-badge">Jun 2024 - Mar 2025</span>
-                            <span class="badge">DST Project</span>
-                        </div>
-                        <h4>Deep Learning for Emergency Vehicle Accessibility</h4>
-                    </header>
-                    <p>Investigated emergency vehicle accessibility in Indian urban areas using LiDAR and image data. Developed cross-domain semantic segmentation architectures for 3D point clouds and images. Deployed the pipeline on Nvidia Jetson Nano for real-time edge inference.</p>
-                    <footer>
-                        <div class="project-tags">
-                            <span class="badge outline">LiDAR</span>
-                            <span class="badge outline">Semantic Segmentation</span>
-                            <span class="badge outline">Edge Deployment</span>
-                            <span class="badge outline">Domain Adaptation</span>
-                        </div>
-                    </footer>
-                </article>
-
-                <article class="card project-card">
-                    <header>
-                        <div class="project-meta">
-                            <span class="badge year-badge">Aug 2023 - Apr 2024</span>
-                            <span class="badge success">Accepted at Neurocomputing</span>
-                        </div>
-                        <h4>MuSMix: Multi-Source Mixing for UDA-based 3D LiDAR Semantic Segmentation</h4>
-                        <p class="project-guides">M.S. Thesis &middot; Guides: Prof. Vaibhav Kumar (IISER Bhopal), Prof. Bharat Lohani (IIT Kanpur)</p>
-                    </header>
-                    <p>Proposed a multi-source domain adaptation architecture that uses semantic-aware sample mixing to close domain gaps across 3D LiDAR datasets. Designed loss functions that reduce boundary-point mis-segmentation between classes.</p>
-                    <figure class="project-figure">
-                        <img src="assets/img/umdmix-arch.jpg" alt="UMDMix architecture" loading="lazy">
-                    </figure>
-                    <footer>
-                        <div class="project-footer">
-                            <a href="https://github.com/geoai4cities/umdmix-uda" target="_blank" rel="noopener" class="badge outline link-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Code</a>
-                            <div class="project-tags">
-                                <span class="badge outline">Domain Adaptation</span>
-                                <span class="badge outline">3D LiDAR</span>
-                                <span class="badge outline">Semantic Segmentation</span>
-                                <span class="badge outline">Multi-Source</span>
-                            </div>
-                        </div>
-                    </footer>
-                </article>
-
-                <article class="card project-card">
-                    <header>
-                        <div class="project-meta">
-                            <span class="badge year-badge">Jan 2023 - Apr 2023</span>
-                        </div>
-                        <h4>Generation of Soundscape Maps from Indian Street View Images</h4>
-                        <p class="project-guides">B.S. Project &middot; Guide: Prof. Vaibhav Kumar, GeoAI4Cities Lab, IISER Bhopal</p>
-                    </header>
-                    <p>Curated a multi-annotated dataset of high-resolution 360&deg; Indian street view images with semantic maps and corresponding audio. Proposed two cross-modal conditional GAN architectures for soundscape generation from semantic maps. This work is the first to synthesize audio features from high-resolution semantic maps of Indian street view imagery.</p>
-                    <figure class="project-figure project-figure-row">
-                        <img src="assets/img/soundscape-method.png" alt="Soundscape methodology" loading="lazy">
-                        <img src="assets/img/soundscape-result.png" alt="Soundscape results" loading="lazy">
-                    </figure>
-                    <footer>
-                        <div class="project-tags">
-                            <span class="badge outline">GANs</span>
-                            <span class="badge outline">Cross-Modal</span>
-                            <span class="badge outline">Soundscapes</span>
-                            <span class="badge outline">Street View</span>
-                        </div>
-                    </footer>
-                </article>
-
-                <article class="card project-card">
-                    <header>
-                        <div class="project-meta">
-                            <span class="badge year-badge">May 2022 - Jan 2023</span>
-                            <span class="badge success">ICPR 2024</span>
-                        </div>
-                        <h4>Generation of Dense Urban Features using Conditional GANs</h4>
-                        <p class="project-guides">Research Internship &middot; Guide: Prof. Vaibhav Kumar, GeoAI4Cities Lab, IISER Bhopal</p>
-                    </header>
-                    <p>Extended pix2pix with multiple discriminators and evaluated several generator architectures for synthesizing high-resolution satellite images from semantic labels. Generated synthetic satellite image datasets with pixel-level annotations for downstream segmentation tasks.</p>
-                    <figure class="project-figure">
-                        <img src="assets/img/dense-urban-cgan.png" alt="Dense urban features generation results" loading="lazy">
-                    </figure>
-                    <footer>
-                        <div class="project-footer">
-                            <a href="https://github.com/nihalanurag/Idd-pix2pix" target="_blank" rel="noopener" class="badge outline link-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Code</a>
-                            <div class="project-tags">
-                                <span class="badge outline">Conditional GANs</span>
-                                <span class="badge outline">Satellite Imagery</span>
-                                <span class="badge outline">Synthetic Data</span>
-                                <span class="badge outline">Remote Sensing</span>
-                            </div>
-                        </div>
-                    </footer>
-                </article>
-            </div>
-        </section>
-            </div>
+  <main id="main">
+  <section class="intro">
+    <div>
+      <div class="who">
+        <img src="assets/img/profile.jpg" alt="Anurag Nihal" width="88" height="88">
+        <div>
+          <h1>Anurag Nihal</h1>
+          <p class="role">PhD student, Geosensing Systems Engineering &amp; Sciences<br>University of Houston</p>
         </div>
-    </main>
+      </div>
+      <p>I work on geospatial problems using deep learning and computer vision, across optical satellite and SAR imagery, street-view images, UAV captures, LiDAR point clouds, and audio. The common thread is inferring what is happening on the ground by combining different sensors and perspectives. Deep learning is my primary tool where it improves results, but I pick the method that fits the problem.</p>
+      <p>I am in the <a href="https://sail.cive.uh.edu/">Structures and Artificial Intelligence Lab (SAIL)</a>, advised by <a href="https://www.cive.uh.edu/faculty/hoskere">Dr. Vedhus Hoskere</a> and <a href="https://www.cive.uh.edu/faculty/glennie">Dr. Craig L. Glennie</a>. Before Houston I did a B.S.-M.S. dual degree in Data Science and Engineering at IISER Bhopal, advised by <a href="https://sites.google.com/view/vaibhavkumar1/home">Dr. Vaibhav Kumar</a>.</p>
+      <p class="mail">Email: <span class="email" data-user="anihal" data-host="uh.edu">anihal at uh dot edu</span>, <span class="email" data-user="anuragatul98" data-host="gmail.com">anuragatul98 at gmail dot com</span> <button type="button" class="textlink" id="unscramble" hidden>unscramble</button></p>
+      <p><a href="https://scholar.google.com/citations?user=s-qIc1AAAAAJ&amp;hl=en">Google Scholar</a> &middot; <a href="https://github.com/nihalanurag">GitHub</a> &middot; <a href="https://www.linkedin.com/in/nihalanurag">LinkedIn</a> &middot; <a href="assets/Anurag_Nihal_CV.pdf">CV (PDF)</a></p>
+    </div>
 
-    <footer class="site-footer" role="contentinfo">
-        <div class="container">
-            <p>&copy; 2026 Anurag Nihal. All rights reserved.</p>
-            <p class="footer-sub">University of Houston &middot; Geosensing Systems Engineering &amp; Sciences</p>
+    <figure id="scene">
+      <canvas role="img" aria-label="A generated city block, turning slowly, drawn as each of four sensors would see it."></canvas>
+      <div class="scene-tabs" role="tablist" aria-label="Sensor">
+        <button type="button" role="tab" aria-selected="true">Optical</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">SAR</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">LiDAR</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Semantics</button>
+      </div>
+      <figcaption>
+        <p>A generated city block as four sensors see it. Drag to turn it<span class="mouse">; hover to see the same ground through the other three</span>.</p>
+        <p class="scene-note"><span class="scene-text"></span> <span class="scene-caption"></span></p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <h2 id="research">Research</h2>
+  <p>The question behind most of my work is what is on the ground and what is happening there, answered from whichever sensors saw it. So far that has meant three lines of work.</p>
+  <p><b>SAR and language.</b> A radar image is hard to read. It is built from range, not angle, so buildings lean toward the sensor, and speckle covers everything; the figure above shows both. <a href="#case">CASE</a> pretrains a SAR-specific encoder aligned with captions of what a radar can observe. The result is one encoder, robust to speckle, for a range of interpretation tasks, and it needs only SAR at inference.</p>
+  <p><b>Fine detail without labels.</b> Vision foundation models describe an image patch by patch, which is too coarse for a hairline crack or the edge of a damaged roof. <a href="#pixelup">PixelUp</a> upsamples the features of any such model to pixel resolution, zero-shot. <a href="#ease">EASe</a> calibrates and upsamples the features, then groups them into fine-grained masks with no supervision. <a href="#awsam">AwSAM</a>, under review, is one-shot, vocabulary-free segmentation with SAM-3.</p>
+  <p><b>Cities in 3D and across modalities.</b> At IISER Bhopal I worked on Indian cities. <a href="#umdmix">UMDMix</a> adapts LiDAR semantic segmentation across urban domains by mixing samples between them. A <a href="#cgan">conditional GAN</a> generates dense urban satellite imagery from label maps. Two smaller projects deal with sound: <a href="#soundscape">soundscapes generated from street-view semantic maps</a>, and a <a href="#audio">multi-label audio dataset</a> from Indian urban environments.</p>
+
+  <h2 id="publications">Publications</h2>
+  <ul class="pubs">
+    <li class="pub" id="case"><canvas data-thumb="case" aria-hidden="true"></canvas><div>
+      <p class="t">CASE: Learning Caption-Aligned SAR Encodings for Generalized Semantics</p>
+      <p><b>Anurag Nihal</b>, Deepank Kumar Singh, Vedhus Hoskere</p>
+      <p><i>IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)</i>, 2027 (accepted)</p>
+      <p><a href="agu26/">poster</a></p>
+      <p class="about">One SAR encoder, robust to speckle and grounded in radar-observable captions, that needs only SAR at inference.</p>
+    </div></li>
+
+    <li class="pub" id="pixelup"><canvas data-thumb="pixelup" aria-hidden="true"></canvas><div>
+      <p class="t">PixelUp: Zero-Shot Semantic Feature Upsampling for Fine-Grained Vision Tasks</p>
+      <p>Deepank Kumar Singh, <b>Anurag Nihal</b>, Vedhus Hoskere</p>
+      <p><i>AAAI Conference on Artificial Intelligence (AAAI)</i>, 2027 (accepted)</p>
+      <p><a href="https://arxiv.org/abs/2608.02792">arXiv</a> / <a href="https://pixelup-project.vercel.app/">project page</a></p>
+      <p class="about">A zero-shot upsampler that takes the patch-level features of any vision foundation model to pixel resolution, through a coarse-to-fine chain of windowed cross-attention.</p>
+    </div></li>
+
+    <li class="pub" id="awsam"><canvas data-thumb="awsam" aria-hidden="true"></canvas><div>
+      <p class="t">AwSAM: One-Shot Vocabulary-Free Segmentation of Anything with SAM-3</p>
+      <p>Deepank Kumar Singh, <b>Anurag Nihal</b>, Vedhus Hoskere</p>
+      <p>Under review</p>
+    </div></li>
+
+    <li class="pub" id="ease"><canvas data-thumb="ease" aria-hidden="true"></canvas><div>
+      <p class="t">Excite, Attend and Segment (EASe): Domain-Agnostic Fine-Grained Mask Discovery with Feature Calibration and Self-Supervised Upsampling</p>
+      <p>Deepank Singh, <b>Anurag Nihal</b>, Vedhus Hoskere</p>
+      <p><i>arXiv preprint</i> arXiv:2604.00276, 2026</p>
+      <p><a href="https://arxiv.org/abs/2604.00276">arXiv</a> / <a href="https://ease-project.github.io">project page</a></p>
+      <p class="about">Unsupervised segmentation that finds fine-grained masks: foundation-model features are recalibrated and upsampled, then grouped into masks at several granularities without training.</p>
+    </div></li>
+
+    <li class="pub" id="umdmix"><canvas data-thumb="umdmix" aria-hidden="true"></canvas><div>
+      <p class="t">Urban Multi-Domain Mixing (UMDMix) based Unsupervised Domain Adaptation for LiDAR Semantic Segmentation</p>
+      <p><b>Anurag Nihal</b>, Pyare Lal, Vaibhav Kumar</p>
+      <p><i>Neurocomputing</i>, Volume 657, 2025</p>
+      <p><a href="https://doi.org/10.1016/j.neucom.2025.131526">DOI</a> / <a href="https://github.com/geoai4cities/umdmix-uda">code</a></p>
+      <p class="about">Domain adaptation for 3D LiDAR segmentation that mixes semantic-aware samples across several urban domains to close the gap between them. It grew out of my M.S. thesis, guided by Prof. Vaibhav Kumar and Prof. Bharat Lohani (IIT Kanpur).</p>
+      <details class="fig">
+        <summary>Architecture figure</summary>
+        <img src="assets/img/umdmix-arch-web.jpg" width="1600" height="1385" loading="lazy" alt="UMDMix architecture: a source branch that mixes two labelled LiDAR scans, a target branch that mixes them with pseudo-labelled target scans, and a teacher network updated by a moving average.">
+      </details>
+    </div></li>
+
+    <li class="pub" id="cgan"><canvas data-thumb="cgan" aria-hidden="true"></canvas><div>
+      <p class="t">Generation of Dense Urban Features using Conditional GAN</p>
+      <p><b>Anurag Nihal</b>, Vaibhav Kumar</p>
+      <p><i>13th IAPR Workshop on Pattern Recognition in Remote Sensing (PRRS), ICPR 2024</i>, Kolkata, India. LNCS vol. 15617, Springer, 2025 (oral)</p>
+      <p><a href="https://doi.org/10.1007/978-3-031-88217-3_28">DOI</a> / <a href="https://github.com/nihalanurag/Idd-pix2pix">code</a></p>
+      <p class="about">Extends pix2pix with multiple discriminators and compares generator architectures for synthesizing high-resolution satellite images from semantic labels. The output is a synthetic satellite dataset with pixel-level annotations for downstream segmentation.</p>
+      <details class="fig">
+        <summary>Results figure</summary>
+        <img src="assets/img/dense-urban-cgan-web.jpg" width="881" height="831" loading="lazy" alt="Four rows, each with a semantic label map, the real satellite image, and three generated satellite images: slums with barren land, planned built-up areas, barren land with vegetation, and vegetation with a water body.">
+      </details>
+    </div></li>
+
+    <li class="pub" id="audio"><canvas data-thumb="audio" aria-hidden="true"></canvas><div>
+      <p class="t">Multi-label Auditory Dataset from Diverse Indian Urban Environments</p>
+      <p>Rishi Gupta, <b>Anurag Nihal</b>, Vaibhav Upadhyay</p>
+      <p><i>Mendeley Data</i>, V1, 2023</p>
+      <p><a href="https://doi.org/10.17632/4553jk9dvz.1">dataset</a></p>
+    </div></li>
+  </ul>
+
+  <h3>Earlier project</h3>
+  <ul class="pubs">
+    <li class="pub" id="soundscape"><canvas data-thumb="soundscape" aria-hidden="true"></canvas><div>
+      <p class="t">Generation of Soundscape Maps from Indian Street View Images</p>
+      <p>B.S. project, January to April 2023. Guide: Prof. Vaibhav Kumar, GeoAI4Cities Lab, IISER Bhopal</p>
+      <p class="about">A multi-annotated dataset of high-resolution 360&deg; Indian street-view images with semantic maps and the matching audio, and two cross-modal conditional GAN architectures that generate soundscapes from the semantic maps.</p>
+      <details class="fig">
+        <summary>Method and results figures</summary>
+        <img src="assets/img/soundscape-method-web.jpg" width="799" height="537" loading="lazy" alt="Pipeline: street-view images and audio are collected, the images are segmented into semantic maps, the audio is converted to mel-spectrograms, and CMUVA-GAN is trained to predict mel-spectrograms from the maps.">
+        <img src="assets/img/soundscape-result-web.jpg" width="1600" height="1264" loading="lazy" alt="Four street-view semantic maps, each beside its ground-truth mel-spectrogram, the CMUVA-GAN prediction, and the prediction without the LSTM.">
+      </details>
+    </div></li>
+  </ul>
+
+  <h2 id="talks">Talks and posters</h2>
+  <ul class="plain">
+    <li>&ldquo;Pretraining a Text-Aligned SAR-Specific (TASS) Vision Encoder for Diverse Semantic Interpretation Tasks.&rdquo; <b>Anurag Nihal</b>, Deepank Singh, Vedhus Hoskere. Poster IN13C-2669, AGU Annual Meeting 2026, San Francisco, CA. <a href="agu26/">poster page</a></li>
+    <li>&ldquo;Fine-Grained Unsupervised Segmentation of Crack and Post-Hazard Roof Damage with Semantic Upsampling.&rdquo; Deepank Kumar Singh, <b>Anurag Nihal</b>, Vedhus Hoskere. Poster, Session NH21D, AGU Annual Meeting 2026, San Francisco, CA.</li>
+    <li>&ldquo;Generation of Dense Urban Features using Conditional GAN.&rdquo; <b>Anurag Nihal</b>, Vaibhav Kumar. Oral, 13th IAPR Workshop on Pattern Recognition in Remote Sensing (PRRS), ICPR 2024, Kolkata, India.</li>
+  </ul>
+
+  <h2 id="experience">Experience</h2>
+  <ul class="rows">
+    <li>
+      <span class="when">Aug 2025 &ndash; present</span>
+      <div>
+        <p><b>Graduate Research Assistant</b>, <a href="https://sail.cive.uh.edu/">SAIL Lab</a>, University of Houston</p>
+        <p>Ph.D. research on learning representations of geospatial data with limited labels to develop interpretable outcomes. Developing a foundation model for general-purpose interpretation of geospatial data modalities, and optimizing foundation model features to improve damage assessment accuracy. The work spans remote sensing, machine learning, and hazard assessment.</p>
+      </div>
+    </li>
+    <li>
+      <span class="when">Jun 2024 &ndash; Mar 2025</span>
+      <div>
+        <p><b>Project Associate-I</b>, <a href="https://geoai4cities.com/">GeoAI4Cities Lab</a>, IISER Bhopal</p>
+        <p>Research staff on a project funded by the Department of Science &amp; Technology (DST), Government of India. Developed domain-adaptive 3D semantic segmentation models for cross-domain 3D LiDAR point clouds and images to measure emergency vehicle accessibility in Indian cities, and deployed the pipeline on Nvidia Jetson Nano for real-time edge inference.</p>
+      </div>
+    </li>
+    <li>
+      <span class="when">Aug 2023 &ndash; Nov 2024</span>
+      <div>
+        <p><b>Teaching Assistant</b>, Dept. of Data Science and Engineering, IISER Bhopal</p>
+        <p>Conducted tutorials for three undergraduate and graduate courses: 3D Deep Learning and Applications (DSE411/611), Deep Learning (DSE316/616), and Spatial Data Science and Applications (DSE406/606). Mentored 12+ student group projects on computer vision and deep learning for images, 3D LiDAR point clouds, UAV, and satellite data.</p>
+      </div>
+    </li>
+    <li>
+      <span class="when">May 2022 &ndash; Jan 2023</span>
+      <div>
+        <p><b>Research Intern</b>, <a href="https://geoai4cities.com/">GeoAI4Cities Lab</a>, IISER Bhopal</p>
+        <p>Developed image-to-image GAN models with multiple discriminators (extending pix2pix) and compared several generator architectures to synthesize high-resolution satellite images from semantic labels. Curated a large-scale synthetic annotated satellite dataset for downstream segmentation.</p>
+      </div>
+    </li>
+  </ul>
+
+  <h2 id="education">Education</h2>
+  <ul class="rows">
+    <li>
+      <span class="when">Aug 2025 &ndash; present</span>
+      <div class="school">
+        <div>
+          <p><b>Ph.D. in Geosensing Systems Engineering &amp; Sciences</b></p>
+          <p>University of Houston, Houston, TX, USA</p>
+          <p>Advisors: <a href="https://www.cive.uh.edu/faculty/hoskere">Dr. Vedhus Hoskere</a> and <a href="https://www.cive.uh.edu/faculty/glennie">Dr. Craig L. Glennie</a></p>
         </div>
-    </footer>
+        <img class="logo uh" src="assets/img/uh-logo-web.png" width="375" height="96" alt="University of Houston">
+      </div>
+    </li>
+    <li>
+      <span class="when">Jul 2019 &ndash; Jul 2024</span>
+      <div class="school">
+        <div>
+          <p><b>B.S.-M.S. (Dual Degree)</b></p>
+          <p>Indian Institute of Science Education and Research Bhopal (IISER Bhopal), India</p>
+          <p>Major in Data Science and Engineering, minor in Electrical Engineering and Computer Science</p>
+          <p>Advisor: <a href="https://sites.google.com/view/vaibhavkumar1/home">Dr. Vaibhav Kumar</a></p>
+        </div>
+        <img class="logo iiserb" src="assets/img/iiserb-logo-web.png" width="476" height="96" alt="IISER Bhopal">
+      </div>
+    </li>
+  </ul>
+
+  <h2 id="awards">Awards</h2>
+  <ul class="rows">
+    <li>
+      <span class="when">Feb 2024</span>
+      <div><p>All India Rank 1047 out of 39,000+ candidates (99.7 percentile) in the Graduate Aptitude Test in Engineering (GATE) 2024, Data Science and Artificial Intelligence stream.</p></div>
+    </li>
+    <li>
+      <span class="when">Dec 2023</span>
+      <div><p>M.S. thesis selected for research funding of INR 300,000 under the TiHAN-IIT Hyderabad EIR program.</p></div>
+    </li>
+    <li>
+      <span class="when">Nov 2022 &ndash; Aug 2023</span>
+      <div><p>Chanakya Graduate Fellowship, IIT Tirupati Navavishkar I-Hub Foundation. A competitive research fellowship for the project &ldquo;Simulation of High Resolution Satellite Imagery for Dense Urban Regions using GANs&rdquo;.</p></div>
+    </li>
+  </ul>
+
+  <h2 id="skills">Skills</h2>
+  <ul class="plain">
+    <li>Deep learning and vision: PyTorch, TensorFlow, OpenCV, TorchSparse, TorchGeo, MinkowskiEngine</li>
+    <li>Geospatial and remote sensing: GDAL, ArcGIS, QGIS</li>
+    <li>Languages and systems: Python, C, C++, Linux, Docker, Git, LaTeX</li>
+  </ul>
+  </main>
+
+  <footer class="foot">
+    <p>&copy; 2026 Anurag Nihal. Last updated December 2026.</p>
+    <p class="labs">
+      <a href="https://sail.cive.uh.edu/"><img class="logo sail" src="assets/img/sail-logo.png" width="898" height="150" alt="Structures and Artificial Intelligence Lab, University of Houston"></a>
+      <a href="https://geoai4cities.com/"><img class="logo geoai" src="assets/img/geoai4cities-logo.png" width="300" height="296" alt="GeoAI4Cities Lab, IISER Bhopal"></a>
+    </p>
+  </footer>
+</div>
 </body>
 </html>
