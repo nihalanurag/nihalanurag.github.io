@@ -12,6 +12,12 @@
     var noteEl = fig.querySelector('.scene-text'), capEl = fig.querySelector('.scene-caption');
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+    /* The stylesheet fixes the canvas's size on the page. If it has not been applied (it failed to load,
+       or the browser paired this page with an old cached copy), the canvas takes its size from its own
+       pixel count, and resize() sets that count from the size on the page: the two feed each other and
+       the canvas shrinks to nothing or grows without limit. So give it its size here. */
+    if (getComputedStyle(cv).display !== 'block') { cv.style.display = 'block'; cv.style.width = '100%'; cv.style.aspectRatio = '5 / 4'; }
+
     var OPT = 0, SAR = 1, LID = 2, SEM = 3;
     var NAMES = ['Optical', 'SAR', 'LiDAR', 'Semantics'];
     var NOTES = [

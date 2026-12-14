@@ -279,6 +279,8 @@
         var fn = T[cv.getAttribute('data-thumb')];
         if (!fn) return;
         var g = cv.getContext('2d'), start = 0, raf = 0, DUR = 2800;
+        /* Without the stylesheet the canvas has no fixed size on the page; give it one (see hero.js). */
+        if (getComputedStyle(cv).display !== 'block') { cv.style.display = 'block'; cv.style.width = '168px'; cv.style.height = '126px'; }
         function draw(p) {
             var dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
             if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
