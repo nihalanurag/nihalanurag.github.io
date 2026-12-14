@@ -2,7 +2,6 @@
 (function () {
     'use strict';
     var root = document.documentElement;
-    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     /* The stored choice is applied before first paint by the inline script in <head>. */
     var toggle = document.getElementById('theme-toggle');
@@ -54,7 +53,7 @@
         button.hidden = false;
         button.addEventListener('click', function () {
             button.hidden = true;
-            items.forEach(function (it) { if (reduced) link(it.el, it.address); else settle(it.el, it.address, it.letters); });
+            items.forEach(function (it) { settle(it.el, it.address, it.letters); });
         });
     }
 })();

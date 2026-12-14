@@ -1,6 +1,7 @@
 /* The figure at the top of the page: one generated city tile, turning slowly, shown as four sensors
    see it, with each sensor drawn where it actually is. A ring spreads from the centre when the
-   sensor changes. Needs scene.js. */
+   sensor changes. It moves for every visitor, whatever their device's reduce-motion setting: that is
+   the site owner's choice. Needs scene.js. */
 (function () {
     'use strict';
     var fig = document.getElementById('scene');
@@ -10,7 +11,6 @@
     var cv = fig.querySelector('canvas'), ctx = cv.getContext('2d');
     var tabs = Array.prototype.slice.call(fig.querySelectorAll('[role="tab"]'));
     var noteEl = fig.querySelector('.scene-text'), capEl = fig.querySelector('.scene-caption');
-    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     /* The stylesheet fixes the canvas's size on the page. If it has not been applied (it failed to load,
        or the browser paired this page with an old cached copy), the canvas takes its size from its own
@@ -236,7 +236,7 @@
             p = toward(h, 90 - inc, 58); stroke(centre, p, true);
             label(inc + '°', toward(h, 90 - inc / 2, 24), 0); satellite(p); label('radar', p, -13);
         } else if (mode === LID) {
-            var alt = GEO.lidar.altitude, reach = alt * Math.tan(GEO.lidar.halfAngle * RAD), y = reduced ? 0 : 40 * Math.sin(now * 0.0004);
+            var alt = GEO.lidar.altitude, reach = alt * Math.tan(GEO.lidar.halfAngle * RAD), y = 40 * Math.sin(now * 0.0004);
             p = at(0, y, alt);
             ctx.globalAlpha = 0.07; ctx.fillStyle = fg; ctx.beginPath();
             ctx.moveTo(p[0], p[1]); q = at(-reach, y, 0); ctx.lineTo(q[0], q[1]); q = at(reach, y, 0); ctx.lineTo(q[0], q[1]); ctx.closePath(); ctx.fill();
@@ -284,7 +284,7 @@
             tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === target ? 'true' : 'false'); t.tabIndex = i === target ? 0 : -1; });
             noteEl.textContent = NOTES[target];
         }
-        n = target !== SEM ? 0 : reduced ? CAPTION.length : Math.min(CAPTION.length, Math.max(0, (now - typeFrom - 700) / 26 | 0));
+        n = target !== SEM ? 0 : Math.min(CAPTION.length, Math.max(0, (now - typeFrom - 700) / 26 | 0));
         if (n !== typed) {
             typed = n;
             capEl.textContent = n ? '“' + CAPTION.slice(0, n) + (n < CAPTION.length ? '▍' : '”') : '';
@@ -294,14 +294,14 @@
     function frame(now) {
         raf = 0;
         resize();
-        if (!dragging && !reduced) angle += Math.min(now - last, 100) * SPIN;
+        if (!dragging) angle += Math.min(now - last, 100) * SPIN;
         last = now;
         cosA = Math.cos(angle); sinA = Math.sin(angle);
         if (next >= 0) {
             var p = (now - t0) / WAVE;
-            if (p >= 1 || reduced) { cur = next; next = -1; holdFrom = now; }
+            if (p >= 1) { cur = next; next = -1; holdFrom = now; }
             else radius = p * p * (3 - 2 * p) * RMAX;
-        } else if (!reduced && now - holdFrom > HOLD && now > pinnedUntil) go((cur + 1) % 4, now);
+        } else if (now - holdFrom > HOLD && now > pinnedUntil) go((cur + 1) % 4, now);
 
         for (var i = 0; i < B.length; i++) depth[i] = B[i].cx * sinA + B[i].cy * cosA;
         order.sort(function (p, q) { return depth[p] - depth[q]; });
@@ -312,8 +312,7 @@
         sky(next >= 0 ? next : cur, now);
         if (pointer && !dragging) lens();
         captions(now);
-        var typing = shown === SEM && typed < CAPTION.length;
-        if (visible && (!reduced || next >= 0 || typing)) tick();
+        if (visible) tick();
     }
     function tick() { if (!raf) raf = requestAnimationFrame(frame); }
 

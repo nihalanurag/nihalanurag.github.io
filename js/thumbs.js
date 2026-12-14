@@ -6,7 +6,6 @@
     if (!S) return;
 
     var TAU = Math.PI * 2, clamp = S.clamp;
-    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var env = { bg: '#fff', fg: '#111', font: 'sans-serif', dark: false };
     function readTheme() {
         var cs = getComputedStyle(document.body), rgb = cs.backgroundColor.match(/\d+/g);
@@ -288,7 +287,7 @@
             fn(g, w, h, p, dpr);
         }
         function step(now) { var p = clamp((now - start) / DUR, 0, 1); draw(p); raf = p < 1 ? requestAnimationFrame(step) : 0; }
-        function play() { if (reduced) { draw(1); return; } if (raf) return; start = performance.now(); raf = requestAnimationFrame(step); }
+        function play() { if (raf) return; start = performance.now(); raf = requestAnimationFrame(step); }
         function still() { if (!raf) draw(1); }
         draw(1);
         if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) play(); }, { threshold: 0.6 }).observe(cv);
