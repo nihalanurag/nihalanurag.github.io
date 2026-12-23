@@ -3,152 +3,617 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CASE poster, AGU26 IN13C-2669</title>
+<title>CASE: Learning Caption-Aligned SAR Encodings for Generalized Semantics</title>
 <meta name="description" content="One SAR encoder, robust to speckle and grounded in radar-observable captions, that needs only SAR at inference.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CASE: Learning Caption-Aligned SAR Encodings for Generalized Semantics">
+<meta property="og:description" content="One SAR encoder, robust to speckle and grounded in radar-observable captions, that needs only SAR at inference.">
+<meta property="og:url" content="https://nihalanurag.github.io/agu26/">
+<meta property="og:image" content="https://nihalanurag.github.io/agu26/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
 <style>
-  :root { --red: #c8102e; --ink: #1a1a1a; --muted: #1a1a1a; --line: #d5d3cd; --bg: #f2f1ee; --card: #ffffff; }
+  :root { --red: #c8102e; --ink: #1a1a1a; --line: #d5d3cd; --bg: #f2f1ee; --good: #1a7f37; --bad: #b45309; --case: #1f618d; }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink);
          font: 17px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
-  header { background: var(--red); color: #fff; padding: 24px 20px 26px; }
-  .logos { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin: 0 0 26px; }
-  .marks { display: flex; flex-direction: column; align-items: flex-start; gap: 17px; }
-  .marks img { display: block; width: auto; }
-  .marks a { display: block; }
-  .lablink { font-size: 15px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-  .event { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 14px; }
-  .event img { display: block; height: 46px; width: auto; }
-  .event span { font-size: 16px; font-weight: 600; }
-  .uh { height: 34px; }
-  .sail { height: 27px; }
+  img, svg { display: block; max-width: 100%; height: auto; }
+  strong, b { font-weight: 600; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #1f5fa8; outline-offset: 2px; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+
+  header { background: var(--red); color: #fff; padding: 22px 16px 20px; }
+  header sup { font-size: 70%; line-height: 0; }
+  h1, h2 { text-wrap: balance; }
+  h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.2; font-weight: 600; }
+  .authors { margin: 0; font-weight: 600; } .authors span { white-space: nowrap; }
+  .aff { margin: 2px 0 0; font-size: 15px; line-height: 1.4; }
+  .foot { display: grid; grid-template-columns: 1fr auto; gap: 16px 12px; align-items: center; margin: 16px 0 0; }
+  .events { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; }
+  .event { display: contents; } .event a { flex: none; }
+  .event img { height: min(40px, 10.6vw); width: auto; max-width: none; }
+  .event .chip { flex: none; justify-self: start; background: #fff; padding: 5px 8px; }
+  .event span { font-size: min(15px, 4vw); line-height: 1.35; font-weight: 600; white-space: nowrap; }
+  .marks { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; } .marks a { flex: none; }
+  .marks .logo { height: min(34px, calc((100vw - 52px) / 11)); width: auto; max-width: none; }
   .grantee { display: flex; align-items: flex-start; gap: 3px; }
   .grantee .ast { color: #fff; font-weight: 600; font-size: 20px; line-height: 1; text-decoration: none; }
-  .grantee img { display: block; height: 74px; width: auto; border: 2px solid #1a1a1a; background: #fff; }
-  header sup, .credits sup { font-size: 70%; line-height: 0; }
-  .wrap { max-width: 760px; margin: 0 auto; }
-  .kicker { margin: 0 0 8px; font-size: 15px; font-weight: 600; letter-spacing: .02em; }
-  h1 { margin: 0 0 12px; font-size: 27px; line-height: 1.2; font-weight: 600; }
-  .authors { margin: 0; font-size: 17px; font-weight: 600; }
-  .aff { margin: 2px 0 0; font-size: 15px; }
-  main { padding: 20px 20px 36px; }
-  .summary { margin: 0 0 18px; font-size: 18px; }
-  h2 { margin: 28px 0 12px; font-size: 20px; font-weight: 600; }
-  .fig { margin: 0; }
-  .fig a { display: block; background: #ffffff; border: 1px solid var(--line); padding: 10px 8px; }
-  .fig img { display: block; width: 100%; height: auto; }
-  .fig figcaption { margin: 10px 0 0; font-size: 15.5px; }
-  .poster { display: block; background: var(--card); border: 1px solid var(--line); padding: 8px; }
-  .poster img { display: block; width: 100%; height: auto; }
-  .btn { display: block; margin: 12px 0 0; padding: 14px 18px; background: var(--red); color: #fff;
-          font-weight: 600; text-align: center; text-decoration: none; }
-  .btn:hover, .btn:focus-visible { background: #a50d26; }
-  .when { margin: 14px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15.5px; }
-  .when li { margin: 3px 0; }
-  .when strong { color: var(--ink); font-weight: 600; }
-  .card { background: var(--card); border-top: 3px solid var(--ink); padding: 14px 0 4px; margin: 0 0 18px; }
-  .card h3 { margin: 0; font-size: 18px; font-weight: 600; }
-  .role { margin: 2px 0 10px; color: var(--muted); font-size: 15px; }
-  .links { margin: 0; padding: 0; list-style: none; }
-  .links li { border-top: 1px solid var(--line); }
-  .links a { display: block; padding: 11px 0 12px; color: inherit; text-decoration: none; }
-  .links .k { display: block; font-size: 14px; font-weight: 600; color: var(--red); }
-  .links .v { display: block; overflow-wrap: anywhere; color: var(--ink); }
-  .links a:hover .v, .links a:focus-visible .v { text-decoration: underline; }
-  a:focus-visible { outline: 3px solid #1f5fa8; outline-offset: 2px; }
-  .note { margin: 22px 0 0; color: var(--muted); font-size: 14px; }
-  .credits { border-top: 1px solid var(--line); padding: 18px 20px 30px; font-size: 14px; color: var(--ink); }
-  .credits p { margin: 0 0 10px; }
-  @media (min-width: 640px) {
-    h1 { font-size: 34px; } header { padding: 32px 28px 34px; } main { padding: 28px 28px 48px; }
-    .uh { height: 44px; } .sail { height: 35px; } .marks { gap: 22px; } .grantee img { height: 97px; }
-    .event img { height: 58px; } .event span { font-size: 18px; }
-    .credits { padding: 20px 28px 36px; }
-    .links a { display: flex; gap: 16px; align-items: baseline; padding: 13px 0; }
-    .links .k { flex: 0 0 120px; font-size: 16px; }
+  .grantee img { height: 68px; width: auto; border: 2px solid #1a1a1a; background: #fff; }
+
+  main { padding: 18px 16px 36px; }
+  .buttons { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+  .buttons a, .btn { display: block; padding: 12px 6px; border: 2px solid var(--red); color: var(--red); background: #fff; font-weight: 600; text-align: center; text-decoration: none; }
+  .buttons a.main, .btn { background: var(--red); color: #fff; }
+  .buttons a:hover, .btn:hover { background: #a50d26; border-color: #a50d26; color: #fff; }
+  .summary { margin: 16px 0 0; font-size: 18px; }
+  .video { position: relative; display: block; margin: 18px 0 0; border: 1px solid var(--line); }
+  .video img { width: 100%; }
+  .video span { position: absolute; inset: 0; margin: auto; width: 84px; height: 58px; background: var(--red); border-radius: 12px; }
+  .video span::after { content: ""; position: absolute; left: 32px; top: 15px; border: solid transparent; border-width: 14px 0 14px 24px; border-left-color: #fff; }
+  h2 { margin: 34px 0 12px; font-size: 21px; line-height: 1.25; font-weight: 600; scroll-margin-top: 12px; }
+  h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.3; font-weight: 600; }
+  h3 span { font-weight: 400; }
+
+  /* Figures keep their white ground in dark mode, as the paper figures do. */
+  .panel { background: #fff; color: #1a1a1a; border: 1px solid #d5d3cd; padding: 12px; min-width: 0; }
+  .panel p { margin: 0; }
+  .panel > figcaption, .cap { margin: 10px 0 0; font-size: 15px; line-height: 1.4; }
+  .ov { padding: 6px; } .two { display: grid; gap: 12px; }
+  .stack { display: grid; gap: 12px; align-content: space-between; }
+  figure { margin: 0; }
+  .panel svg { width: 100%; }
+  .g { color: var(--good); } .a { color: var(--bad); }
+  q { quotes: "\201C" "\201D"; font-style: italic; }
+  .say { font-size: 16px; line-height: 1.4; }
+  .say img { width: 100%; border: 1px solid #1a1a1a; }
+  .say p { margin-top: 10px; } .say p > b:first-child { display: inline-block; width: 1.05em; }
+  .cues { display: grid; grid-template-columns: 1fr 1fr minmax(104px, .95fr); gap: 8px; align-items: center; align-content: space-between; font-size: 14.5px; line-height: 1.3; }
+  .cues img, .cues svg { width: 100%; border: 1px solid #1a1a1a; }
+  .cues strong { display: block; }
+  .hd { font-size: 14.5px; font-weight: 600; text-align: center; }
+  .sw { display: block; padding-left: 17px; position: relative; }
+  .sw i { position: absolute; left: 0; top: .28em; width: 11px; height: 11px; }
+
+  svg text { font-size: 14px; fill: #1a1a1a; }
+  svg .s { font-weight: 600; } svg .i { font-style: italic; } svg .v { font-weight: 700; fill: var(--case); } svg .jx { fill: #2f8574; }
+  svg .gx { fill: var(--good); } svg .tanx { fill: #94601a; }
+  .ar { fill: none; stroke: #1a1a1a; stroke-width: 1.6; marker-end: url(#ah); } .ln { fill: none; stroke: #1a1a1a; stroke-width: 1.6; }
+  .bd { fill: none; stroke: #1a1a1a; } .bd2 { stroke: #1a1a1a; stroke-width: 1.5; }
+  .tan { fill: #f6d9a9; stroke: #b77e2e; stroke-width: 1.5; } .blu { fill: #dceaf7; stroke: #215e9a; stroke-width: 1.5; } .blt { fill: #dceaf7; stroke: #b77e2e; stroke-width: 1.5; }
+  .grn { fill: #b4e5a1; stroke: #2e7d6e; stroke-width: 1.5; } .mae { fill: #d9f2d0; stroke: #7aa05a; stroke-width: 1.5; } .teal { fill: #daf0ed; stroke: #56978b; stroke-width: 1.5; }
+  .cafm { fill: #fdf5e7; stroke: #b77e2e; stroke-width: 1.5; } .inn { fill: #fbe6cd; stroke: #b77e2e; } .lora { fill: #ffc000; } .film { fill: none; stroke: #555b66; stroke-dasharray: 5 4; }
+  .op { fill: #fff; stroke: #1a1a1a; stroke-width: 1.5; } svg .note { fill: #fff; } .gl { stroke: #1a7f37; stroke-width: 1.5; }
+  .gr { fill: none; stroke: #d3d3ce; } .chart .s { font-size: 13.5px; } .chart .ax:hover text { text-decoration: underline; }
+
+  p.note { border: 1.5px solid #6e6e6e; padding: 10px 12px; font-size: 16px; line-height: 1.4; }
+  p.note.al { border-color: var(--bad); }
+  s { color: var(--bad); font-weight: 600; }
+  .side { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center; align-content: center; } .side .chips, .side .key { grid-column: 1 / -1; }
+  .side > img { width: 100%; border: 1px solid #1a1a1a; }
+  .chips, .lines, .key { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .chips li { flex: 1 1 130px; border: 1.5px solid #215e9a; background: #dceaf7; border-radius: 5px; padding: 6px 8px; text-align: center; font-weight: 600; white-space: nowrap; }
+  .key span { display: flex; align-items: center; gap: 6px; }
+
+  .bars { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: center; margin: 14px 0 0; font-size: 15px; font-weight: 600; }
+  .bars dt { text-align: right; } .bars dd { margin: 0; display: flex; align-items: center; gap: 8px; padding: 7px 0; border-left: 1.5px solid #1a1a1a; }
+  .bars i { display: block; height: 30px; } .outb { fill: #fff; stroke: #6e6e6e; stroke-width: 1.5; }
+  .lines { justify-content: center; gap: 4px 12px; margin-top: 8px; font-size: 14px; }
+  .lines li { display: flex; align-items: center; gap: 5px; } .lines i { width: 15px; height: 2.5px; }
+  details { margin-top: 10px; font-size: 15px; } summary { cursor: pointer; font-weight: 600; }
+  .scroll { overflow-x: auto; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  th { font-weight: 600; } th, td { padding: 5px 8px; text-align: center; border-bottom: 1px solid #e2e0da; } tbody th { text-align: left; } td b { font-weight: 700; }
+
+  .caps { display: grid; grid-template-columns: 92px 1fr; gap: 6px 12px; font-size: 15.5px; line-height: 1.35; }
+  .caps .hd { display: none; }
+  .caps img { grid-column: 1; grid-row: span 3; width: 100%; border: 1px solid #1a1a1a; }
+  .caps p { grid-column: 2; } .caps p.c { background: #fffbec; margin: 0 -6px 14px; padding: 3px 6px 5px; } .caps p.c:last-child { margin-bottom: 0; }
+  .caps p::before { content: attr(data-l); display: block; font-size: 13.5px; font-weight: 600; }
+  .vqa { display: grid; grid-template-columns: 76px 1fr; gap: 10px; font-size: 15.5px; line-height: 1.35; }
+  .vqa img { width: 100%; border: 1px solid #1a1a1a; }
+  .vqa ul { display: grid; grid-template-columns: auto auto auto; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 600; text-align: center; }
+  .vqa li { background: #f0f0ee; padding: 5px 2px; } .vqa li.c, .hd.c { background: #fff6da; } .vqa li b { display: block; }
+  .gap { margin-top: 12px; }
+  .seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; } .seg img { width: 100%; border: 1px solid #1a1a1a; } .seg .hd { font-size: 13.5px; }
+  .legend { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2px 16px; font-size: 14.5px; } .panel .legend { margin: 10px 0 0; } .legend .sw i { outline: 1px solid #1a1a1a; }
+
+  .when { margin: 12px 0 0; padding: 0; list-style: none; font-size: 15.5px; } .when li { margin: 3px 0; } .when a { color: inherit; font-weight: 600; }
+  .poster { display: block; background: #fff; border: 1px solid var(--line); padding: 6px; } .poster img { width: 100%; }
+  .btn { margin: 10px 0 0; }
+  .small { display: grid; grid-template-columns: 38% 1fr; gap: 14px; align-items: center; } .small .when { margin: 0; }
+  pre { margin: 0; background: #fff; color: #1a1a1a; border: 1px solid #d5d3cd; padding: 12px; font: 13.5px/1.5 Consolas, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .copy { margin: 8px 0 0; padding: 8px 14px; font: inherit; font-size: 15px; font-weight: 600; color: var(--red); background: #fff; border: 2px solid var(--red); cursor: pointer; }
+  .card { border-top: 3px solid var(--ink); padding: 12px 0 4px; } .card h3 { font-size: 18px; margin: 0; } .role { margin: 2px 0 8px; font-size: 15px; }
+  .links { margin: 0; padding: 0; list-style: none; } .links li { border-top: 1px solid var(--line); }
+  .links a { display: flex; align-items: baseline; gap: 14px; padding: 11px 0; color: inherit; text-decoration: none; }
+  .links .k { flex: 0 0 96px; font-weight: 600; color: var(--red); font-size: 15px; } .links .v { overflow-wrap: anywhere; } .links a:hover .v { text-decoration: underline; }
+  .credits { border-top: 1px solid var(--line); padding: 16px 16px 28px; font-size: 14px; } .credits p { margin: 0 0 10px; }
+
+  @media (min-width: 700px) {
+    header { padding: 30px 28px 26px; } main { padding: 24px 28px 48px; } .credits { padding: 20px 28px 36px; }
+    h1 { font-size: 34px; } .authors { font-size: 18px; } h2 { font-size: 24px; margin-top: 44px; }
+    .events { grid-template-columns: auto auto; justify-content: start; gap: 10px 36px; } .event { display: flex; align-items: center; gap: 14px; } .event img { height: 46px; } .grantee { grid-area: 1 / 2 / 3; } .grantee img { height: 97px; } .marks { gap: 28px; grid-column: 1; }
+    .buttons { grid-auto-columns: 150px; } .panel { padding: 16px; }
+    .two { grid-template-columns: 1fr 1fr; gap: 16px; } .why { grid-template-columns: .83fr 1fr; } .cues { grid-template-rows: auto repeat(3, 1fr); }
+    .side { grid-template-columns: 1fr; } .rank { display: flex; flex-direction: column; } .rank .bars { flex: 1; grid-auto-rows: 1fr; font-size: 16px; margin-top: 12px; } .rank .bars dd { height: 100%; } .rank .bars i { height: 52px; } .wide { grid-template-columns: 1.55fr 1fr; }
+    .stack { gap: 16px; }
+    .caps { grid-template-columns: 104px 1fr 1fr 1fr; gap: 12px; align-items: center; } .caps .hd { display: block; background: #f0f0ee; padding: 4px; } .caps .hd.c { background: #fff6da; } .caps .hd:first-child { background: none; }
+    .caps img, .caps p { grid-column: auto; grid-row: auto; } .caps p.c { margin: 0; align-self: stretch; display: block; padding: 8px; align-content: center; } .caps p::before { display: none; }
+    .vqa { grid-template-columns: 92px 1fr; gap: 12px; } .vqa ul { gap: 5px; }
+    .small { grid-template-columns: 230px 1fr; gap: 24px; }
   }
+  @media (min-width: 900px) { .cues { grid-template-columns: 1fr 1fr 162px; } .vqa { grid-template-columns: 116px 1fr; } .vqa ul { grid-template-columns: 1.25fr 1fr 1fr; } }
+  @media (max-width: 359px) { .events { grid-template-columns: auto; } .event { display: flex; } }
   @media (prefers-color-scheme: dark) {
-    :root { --ink: #ececea; --muted: #ececea; --line: #3a3a38; --bg: #171716; --card: #222221; }
+    :root { --ink: #ececea; --line: #3a3a38; --bg: #171716; }
     .links .k { color: #ff6b81; }
   }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 8 8" refX="6.500" refY="4" markerWidth="5.500" markerHeight="5.500" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#1a1a1a"/></marker></defs></svg>
 <header>
   <div class="wrap">
-    <div class="logos">
-      <div class="marks">
-        <a href="https://www.uh.edu/"><img class="uh" src="uh.svg" width="172" height="35" alt="University of Houston"></a>
-        <a href="https://sail.cive.uh.edu/"><img class="sail" src="sail.png" width="164" height="27"
-           alt="Structures and Artificial Intelligence Lab (SAIL)"></a>
-        <a class="lablink" href="https://sail.cive.uh.edu/">sail.cive.uh.edu</a>
-      </div>
-      <div class="grantee">
-        <a class="ast" href="#nasa-disclaimer" aria-label="NASA disclaimer">*</a>
-        <img src="nasa_grantee.png" width="65" height="74" alt="NASA Grantee">
-      </div>
-    </div>
-    <div class="event">
-      <a href="https://www.agu.org/annual-meeting"><img src="agu26.png" width="158" height="46"
-         alt="AGU Annual Meeting, 7 to 11 December 2026, San Francisco, CA"></a>
-      <span>Poster IN13C-2669</span>
-    </div>
     <h1>CASE: Learning Caption-Aligned SAR Encodings for Generalized Semantics</h1>
-    <p class="authors">Anurag Nihal<sup>1</sup>, Deepank Singh<sup>1</sup>, Vedhus Hoskere<sup>1,2</sup></p>
-    <p class="aff"><sup>1</sup>Civil and Environmental Engineering, <sup>2</sup>Electrical and Computer Engineering,
-      University of Houston</p>
+    <p class="authors"><span>Anurag Nihal<sup>1</sup></span>, <span>Deepank Singh<sup>1</sup></span>, <span>Vedhus Hoskere<sup>1,2,3</sup></span></p>
+    <p class="aff"><sup>1</sup>Civil and Environmental Engineering, <sup>2</sup>Electrical and Computer Engineering, University of Houston</p>
+    <p class="aff"><sup>3</sup>Civil and Environmental Engineering, University of California, Berkeley</p>
+    <div class="foot">
+    <div class="events">
+      <div class="event">
+        <a class="chip" href="https://wacv.thecvf.com/Conferences/2027"><img src="wacv27.png" width="131" height="46" alt="WACV, 4 to 8 January 2027, Orlando, Florida"></a>
+        <span>Oral Session 2F<br>Paper 3100</span>
+      </div>
+      <div class="event">
+        <a href="https://www.agu.org/annual-meeting"><img src="agu26.png" width="158" height="46" alt="AGU Annual Meeting, 7 to 11 December 2026, San Francisco, CA"></a>
+        <span>Poster<br>IN13C-2669</span>
+      </div>
+    </div>
+    <div class="grantee">
+      <a class="ast" href="#nasa-disclaimer" aria-label="NASA disclaimer">*</a>
+      <img src="nasa_grantee.png" width="65" height="74" alt="NASA Grantee">
+    </div>
+    <div class="marks">
+      <a href="https://www.uh.edu/"><img class="logo" src="uh.svg" width="167" height="34" alt="University of Houston"></a>
+      <a href="https://sail.cive.uh.edu/"><img class="logo" src="sail.png" width="206" height="34" alt="Structures and Artificial Intelligence Lab (SAIL)"></a>
+    </div>
+    </div>
   </div>
 </header>
 <main>
   <div class="wrap">
+    <nav class="buttons" aria-label="Page links"><a class="main" href="WACV27_CASE_Poster.pdf">Poster</a><a href="#cite">Cite</a><a href="#contact">Contact</a></nav>
     <p class="summary">One SAR encoder, robust to speckle and grounded in radar-observable captions, that needs only SAR at inference.</p>
 
-    <h2>Architecture overview</h2>
-    <figure class="fig">
-      <a href="overview.svg"><img src="overview.svg" width="444" height="174"
-           alt="Architecture overview. A SAR image goes into the CASE encoder, pretrained with ROCA and SCAR, and into the vision encoder of a vision-language model. CASE features go directly to classification and segmentation. For SAR VQA and captioning, CAFM (cross attention, a scale gamma and shift beta, and feature modulation) passes them to the language decoder, which is finetuned with LoRA."></a>
-      <figcaption>CASE is pretrained with SCAR and ROCA. The same encoder serves classification and segmentation directly,
-        and SAR VQA and captioning through CAFM in a vision-language model.</figcaption>
-    </figure>
+    <h2>Why SAR is hard for vision-language models</h2>
+    <div class="two why">
+  <div class="panel say">
+    <img src="img/station.jpg" width="512" height="390" loading="lazy" alt="SAR image of a railway station">
+    <p><b class="a">✗</b> <strong>Qwen3-VL fine-tuned on SAR</strong><br><q>…<b class="a">densely packed urban area</b>… and surrounding <b class="a">grass field</b>.</q></p>
+    <p><b class="g">✓</b> <strong>Qwen3-VL with CASE</strong><br><q>…a densely packed <b class="g">train station with multiple tracks</b> and surrounding buildings.</q></p>
+  </div>
+  <div class="panel cues">
+    <span class="hd">Optical</span><span class="hd">SAR</span><span></span>
+    <img src="img/opt_speckle.jpg" width="372" height="293" loading="lazy" alt="Fields in an optical image"><img src="img/sar_speckle.jpg" width="372" height="293" loading="lazy" alt="The same fields in SAR, grainy with speckle"><p><strong>Speckle</strong>fields look grainy</p>
+    <img src="img/opt_scatter.jpg" width="372" height="293" loading="lazy" alt="A road through fields in an optical image"><img src="img/sar_scatter.jpg" width="372" height="293" loading="lazy" alt="The same road in SAR, dark"><p><strong>Scattering, not color</strong>the road turns dark</p>
+    <svg viewBox="0 0 270 212.7" role="img" aria-label="Optical image taken off-nadir: the building leans away from the sensor." class='tile'>
+<rect width="270" height="212.7" fill="#fafaf8"/><path class="ar" d="M88.7 27.7L140.4 84.1"/><path class="ln" d="M129.2 27.7L180.9 85.1"/><path d="M140.4 85.1L217 170.2" stroke="#707682" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/><path d="M180.9 85.1L257.5 170.2" stroke="#707682" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/><rect x="63.3" y="14.3" width="40" height="17" fill="#1a1a1a"/><rect x="33.3" y="18.3" width="26" height="9" fill="#215e9a"/><rect x="107.3" y="18.3" width="26" height="9" fill="#215e9a"/><rect x="140.4" y="85.1" width="40.5" height="85.1" fill="#969ca6" class="bd2"/><rect x="2" y="170.2" width="266" height="5" fill="#1a1a1a"/><rect x="140.4" y="175.2" width="117.1" height="19.1" fill="#707682"/>
+</svg><svg viewBox="0 0 270 212.7" role="img" aria-label="SAR image from the same side: layover falls toward the radar and a radar shadow lies behind the building." class='tile'>
+<rect width="270" height="212.7" fill="#fafaf8"/><path class="ar" d="M88.7 27.7L140.4 84.1"/><path class="ln" d="M129.2 27.7L180.9 85.1"/><path d="M180.9 85.1L257.5 170.2" stroke="#3c96f5" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/><path d="M140.4 85.1L45.9 170.2" stroke="#dea000" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/><rect x="63.3" y="14.3" width="40" height="17" fill="#1a1a1a"/><rect x="33.3" y="18.3" width="26" height="9" fill="#215e9a"/><rect x="107.3" y="18.3" width="26" height="9" fill="#215e9a"/><rect x="140.4" y="85.1" width="40.5" height="85.1" fill="#969ca6" class="bd2"/><rect x="2" y="170.2" width="266" height="5" fill="#1a1a1a"/><rect x="45.9" y="175.2" width="94.5" height="19.1" fill="#dea000"/><rect x="180.9" y="175.2" width="76.6" height="19.1" fill="#3c96f5"/>
+</svg><p><strong>Side-looking geometry</strong><span class="sw"><i style="background:#707682"></i>optical leans away</span><span class="sw"><i style="background:#dea000"></i>layover, toward radar</span><span class="sw"><i style="background:#3c96f5"></i>radar shadow</span></p>
+  </div>
+</div>
 
-    <h2>Poster</h2>
-    <a class="poster" href="AGU26_CASE_Poster.pdf">
-      <img src="poster.jpg" width="1800" height="1800"
-           alt="The poster: why radar images are hard to interpret, how CASE is pretrained, how CAFM plugs it into a vision-language model, captioning results, examples, classification and segmentation results, a roadmap toward disaster damage assessment, and takeaways.">
-    </a>
-    <a class="btn" href="AGU26_CASE_Poster.pdf">Open the full poster (PDF, 1.1 MB)</a>
+    <h2>One encoder, two objectives, different tasks</h2>
+    <figure class="panel ov"><a href="overview.svg"><img src="overview.svg" width="888" height="348" style="width:100%"
+      alt="Architecture overview. A SAR image goes into the CASE encoder, pretrained with ROCA and SCAR, and into the vision encoder of a vision-language model. CASE features go directly to classification and segmentation. For SAR VQA and captioning, CAFM passes them to the language decoder, which is finetuned with LoRA."></a></figure>
+
+    <h2>SCAR reconstructs SAR as speckle anneals from heavy to light</h2>
+    <div class="two">
+      <figure class="panel"><svg viewBox="0 0 360 245" role="img" aria-label="SCAR: a SAR image is speckled and masked, encoded by CASE, and reconstructed by an MAE decoder.">
+<image href="img/sar.jpg" x="0.5" y="1" width="94" height="94" preserveAspectRatio="none"/><rect x="0.5" y="1" width="94" height="94" class="bd"/>
+<text x="47" y="112" text-anchor='middle'>SAR image</text>
+<image href="img/speckled.jpg" x="133" y="1" width="94" height="94" preserveAspectRatio="none"/><rect x="133" y="1" width="94" height="94" class="bd"/>
+<text x="179.5" y="112" text-anchor='middle'>speckled</text>
+<path class="ar" d="M96.5 48L129.5 48"/>
+<image href="img/masked.jpg" x="265.5" y="1" width="94" height="94" preserveAspectRatio="none"/><rect x="265.5" y="1" width="94" height="94" class="bd"/>
+<text x="312" y="112" text-anchor='middle'>masked</text>
+<path class="ar" d="M229 48L262 48"/>
+<path class="ar" d="M312 118L312 131"/>
+<polygon class="tan" points="271,146 353,134 353,218 271,206"/>
+<polygon class="mae" points="139,134 221,146 221,206 139,218"/>
+<image href="img/recon.jpg" x="0.5" y="129" width="94" height="94" preserveAspectRatio="none"/><rect x="0.5" y="129" width="94" height="94" class="bd"/>
+<path class="ar" d="M269 176L224 176"/>
+<path class="ar" d="M137 176L97 176"/>
+<text x="312" y="172" text-anchor='middle' class='s'>CASE</text>
+<text x="312" y="189" text-anchor='middle' class='s'>encoder</text>
+<text x="180" y="172" text-anchor='middle' class='s'>MAE</text>
+<text x="180" y="189" text-anchor='middle' class='s'>decoder</text>
+<text x="47.5" y="240" text-anchor='middle'>reconstructed</text>
+</svg></figure>
+      <figure class="panel"><svg viewBox="0 0 360 224" role="img" aria-label="The added speckle is annealed over the epochs along a cosine curve: heavy speckle teaches large structures, light speckle teaches fine detail.">
+<path d="M0 76L0 16L8.7 16.1L17.4 16.3L26.1 16.7L34.8 17.3L43.5 18L52.2 18.8L60.9 19.8L69.6 20.9L78.3 22.2L87 23.5L95.7 25L104.4 26.6L113.1 28.3L121.8 30L130.5 31.9L139.2 33.8L147.9 35.7L156.6 37.7L165.3 39.7L174 41.7L182.7 43.7L191.4 45.7L200.1 47.7L208.8 49.7L217.5 51.6L226.2 53.4L234.9 55.1L243.6 56.8L252.3 58.4L261 59.9L269.7 61.3L278.4 62.5L287.1 63.6L295.8 64.6L304.5 65.5L313.2 66.2L321.9 66.7L330.6 67.1L339.3 67.3L348 67.4L348 76Z" fill="#f6d9a9" fill-opacity=".55"/>
+<path class="ar" d="M0 76L359 76"/>
+<path d="M0 16L8.7 16.1L17.4 16.3L26.1 16.7L34.8 17.3L43.5 18L52.2 18.8L60.9 19.8L69.6 20.9L78.3 22.2L87 23.5L95.7 25L104.4 26.6L113.1 28.3L121.8 30L130.5 31.9L139.2 33.8L147.9 35.7L156.6 37.7L165.3 39.7L174 41.7L182.7 43.7L191.4 45.7L200.1 47.7L208.8 49.7L217.5 51.6L226.2 53.4L234.9 55.1L243.6 56.8L252.3 58.4L261 59.9L269.7 61.3L278.4 62.5L287.1 63.6L295.8 64.6L304.5 65.5L313.2 66.2L321.9 66.7L330.6 67.1L339.3 67.3L348 67.4" fill="none" stroke="#b77e2e" stroke-width="2.5"/>
+<text x="360" y="16" text-anchor='end' class='s tanx'>Annealed speckle strength</text>
+<text x="360" y="92" text-anchor='end'>epochs</text>
+<image href="img/anneal0.jpg" x="0.5" y="98" width="83" height="84" preserveAspectRatio="none"/><rect x="0.5" y="98" width="83" height="84" class="bd"/>
+<circle cx="42" cy="17.8" r="4.5" fill="#b77e2e" stroke="#fff" stroke-width="1.5"/>
+<image href="img/anneal1.jpg" x="138.5" y="98" width="83" height="84" preserveAspectRatio="none"/><rect x="138.5" y="98" width="83" height="84" class="bd"/>
+<circle cx="180" cy="43.1" r="4.5" fill="#b77e2e" stroke="#fff" stroke-width="1.5"/>
+<image href="img/anneal2.jpg" x="276.5" y="98" width="83" height="84" preserveAspectRatio="none"/><rect x="276.5" y="98" width="83" height="84" class="bd"/>
+<circle cx="318" cy="66.5" r="4.5" fill="#b77e2e" stroke="#fff" stroke-width="1.5"/>
+<text x="0" y="201" class='s'>Heavy speckle</text>
+<text x="0" y="219">large structures</text>
+<text x="359.5" y="201" text-anchor='end' class='s'>Light speckle</text>
+<text x="359.5" y="219" text-anchor='end'>fine detail</text>
+</svg></figure>
+    </div>
+
+    <h2>ROCA aligns CASE with radar-observable captions</h2>
+    <div class="two">
+      <figure class="panel"><svg viewBox="0 0 360 254" role="img" aria-label="ROCA: a radar-observable caption written from the optical image is aligned with the CASE encoding of the paired SAR image.">
+<image href="img/optical.jpg" x="0.5" y="24" width="84" height="84" preserveAspectRatio="none"/><rect x="0.5" y="24" width="84" height="84" class="bd"/>
+<text x="42" y="126" text-anchor='middle'>optical</text>
+<image href="img/sar.jpg" x="0.5" y="146" width="84" height="84" preserveAspectRatio="none"/><rect x="0.5" y="146" width="84" height="84" class="bd"/>
+<text x="42" y="248" text-anchor='middle'>SAR</text>
+<text x="112" y="15" class='s'><tspan class="gx">✓</tspan> Radar-observable caption</text>
+<rect x="112" y="24" width="247" height="84" rx="3" class="note gl"/>
+<text x="124" y="48" class='i'>“An agricultural landscape with</text>
+<text x="124" y="70" class='i'><tspan class="gx s">patches of fields</tspan> and a <tspan class="gx s">large road</tspan></text>
+<text x="124" y="92" class='i'>cutting through the scene.”</text>
+<path class="ar" d="M87 66L109 66"/>
+<path class="ar" d="M87 188L109 188"/>
+<polygon class="tan" points="112,152 192,163 192,213 112,224"/>
+<text x="152" y="184" text-anchor='middle' class='s'>CASE</text>
+<text x="152" y="201" text-anchor='middle' class='s'>encoder</text>
+<path class="ar" d="M195 188L232 188"/>
+<rect x="236" y="162" width="92" height="52" rx="6" class="teal"/>
+<text x="282" y="184" text-anchor='middle' class='s'>cosine</text>
+<text x="282" y="201" text-anchor='middle' class='s'>alignment</text>
+<path class="ar" d="M282 111L282 158"/>
+</svg>
+        <figcaption>Optical images are needed only in pretraining for captioning of the paired SAR image.</figcaption></figure>
+      <figure class="panel stack"><div><h3><b class="a">✗</b> Not radar-observable <span>(another caption)</span></h3>
+    <p class="note al"><q>…a winding road cutting through an area of <s>brown</s> terrain, featuring patches of <s>green</s> vegetation.</q></p></div>
+        <div><h3>Gain from filtering</h3><svg viewBox="0 0 360 152" role="img" aria-label="Gain from filtering captions: CIDEr on SARLANG-1M +2.47, Accuracy on MSTAR +4.69, mIoU on PolSAR-Seg +4.30.">
+<path d="M14 92L82 59.3L82 92Z" fill="#1f618d" fill-opacity=".14"/>
+<path d="M0 92H112" stroke="#a8acb4" stroke-width="1.5"/>
+<path d="M14 92L82 59.3" stroke="#1f618d" stroke-width="2.2"/>
+<circle cx="14" cy="92" r="4.5" fill="#a8acb4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="82" cy="59.3" r="4.5" fill="#1f618d" stroke="#fff" stroke-width="1.5"/>
+<text x="82" y="49.3" text-anchor='middle' class='v'>+2.47</text>
+<text x="56" y="113" text-anchor='middle' class='s'>CIDEr</text>
+<text x="56" y="130" text-anchor='middle'>SARLANG-1M</text>
+<text x="56" y="147" text-anchor='middle'>Qwen3-VL</text>
+<path d="M138 92L206 30L206 92Z" fill="#1f618d" fill-opacity=".14"/>
+<path d="M124 92H236" stroke="#a8acb4" stroke-width="1.5"/>
+<path d="M138 92L206 30" stroke="#1f618d" stroke-width="2.2"/>
+<circle cx="138" cy="92" r="4.5" fill="#a8acb4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="206" cy="30" r="4.5" fill="#1f618d" stroke="#fff" stroke-width="1.5"/>
+<text x="206" y="20" text-anchor='middle' class='v'>+4.69</text>
+<text x="180" y="113" text-anchor='middle' class='s'>Accuracy</text>
+<text x="180" y="130" text-anchor='middle'>MSTAR</text>
+<text x="180" y="147" text-anchor='middle'>40-shot</text>
+<path d="M262 92L330 35.2L330 92Z" fill="#1f618d" fill-opacity=".14"/>
+<path d="M248 92H360" stroke="#a8acb4" stroke-width="1.5"/>
+<path d="M262 92L330 35.2" stroke="#1f618d" stroke-width="2.2"/>
+<circle cx="262" cy="92" r="4.5" fill="#a8acb4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="330" cy="35.2" r="4.5" fill="#1f618d" stroke="#fff" stroke-width="1.5"/>
+<text x="330" y="25.2" text-anchor='middle' class='v'>+4.30</text>
+<text x="304" y="113" text-anchor='middle' class='s'>mIoU</text>
+<text x="304" y="130" text-anchor='middle'>PolSAR-Seg</text>
+<text x="304" y="147" text-anchor='middle'>224 × 224</text>
+</svg></div></figure>
+    </div>
+
+    <h2>CAFM modulates a VLM&rsquo;s visual tokens with CASE features through FiLM</h2>
+    <figure class="panel two wide"><svg viewBox="0 0 381 346" role="img" aria-label="CAFM: visual tokens of the frozen vision encoder query the pooled features of the frozen CASE encoder through cross attention. A linear layer gives a scale and a shift that modulate the visual tokens before the language decoder with LoRA.">
+<path class="ar" d="M28 158L28 53L59 53"/>
+<path class="ar" d="M28 228L28 300L59 300"/>
+<image href="img/scene.jpg" x="0.5" y="160" width="56" height="44" preserveAspectRatio="none"/><rect x="0.5" y="160" width="56" height="44" class="bd"/>
+<text x="29" y="221" text-anchor='middle'>SAR</text>
+<polygon class="blu" points="62,8 128,18 128,88 62,98"/>
+<text x="95" y="44" text-anchor='middle' class='s'>Vision</text>
+<text x="95" y="61" text-anchor='middle' class='s'>encoder</text>
+<text x="95" y="78" text-anchor='middle'>(VLM)</text>
+<image href="img/ice.png" x="65" y="15" width="15" height="15"/>
+<polygon class="tan" points="62,255 128,265 128,335 62,345"/>
+<text x="95" y="301" text-anchor='middle' class='s'>CASE</text>
+<text x="95" y="318" text-anchor='middle' class='s'>encoder</text>
+<image href="img/ice.png" x="65" y="262" width="15" height="15"/>
+<path class="ar" d="M130 53L139 53"/>
+<rect x="142" y="29" width="12" height="12" rx="0" class="blu"/><rect x="142" y="41" width="12" height="12" rx="0" class="blu"/><rect x="142" y="53" width="12" height="12" rx="0" class="blu"/><rect x="142" y="65" width="12" height="12" rx="0" class="blu"/>
+<text x="148" y="22" text-anchor='middle' class='i'>v</text>
+<rect x="182" y="1" width="106" height="100" rx="6" class="film"/>
+<text x="235" y="17" text-anchor='middle' class='s'>FiLM</text>
+<path class="ar" d="M156 53L218 53"/>
+<path class="ar" d="M242 53L258 53"/>
+<rect x="124" y="128" width="164" height="88" rx="8" class="cafm"/>
+<text x="160" y="147" class='s'>CAFM</text>
+<image href="img/fire.png" x="205" y="133" width="16" height="16"/>
+<rect x="131" y="156" width="76" height="48" rx="5" class="inn"/>
+<text x="169" y="176" text-anchor='middle' class='s'>Cross</text>
+<text x="169" y="193" text-anchor='middle' class='s'>attention</text>
+<rect x="222" y="156" width="60" height="48" rx="5" class="inn"/>
+<text x="252" y="176" text-anchor='middle' class='s'>Linear</text>
+<text x="252" y="193" text-anchor='middle'>γ, β</text>
+<path class="ar" d="M148 79L148 153"/>
+<text x="153" y="118" class='s'>Q</text>
+<path class="ar" d="M208 180L219 180"/>
+<path class="ar" d="M231 155L231 67"/>
+<path class="ar" d="M271 155L271 67"/>
+<circle cx="231" cy="53" r="11" class="op"/><circle cx="271" cy="53" r="11" class="op"/><path class="ln" d="M226.500 48.500l9 9m0 -9l-9 9M264.500 53h13M271 46.500v13"/>
+<text x="226" y="88" text-anchor='end' class='s'>1 + γ</text>
+<text x="276" y="88" class='s'>β</text>
+<path class="ar" d="M283 53L297 53"/>
+<rect x="300" y="29" width="12" height="12" rx="0" class="blt"/><rect x="300" y="41" width="12" height="12" rx="0" class="blt"/><rect x="300" y="53" width="12" height="12" rx="0" class="blt"/><rect x="300" y="65" width="12" height="12" rx="0" class="blt"/>
+<text x="306" y="22" text-anchor='middle' class='i'>v′</text>
+<path class="ar" d="M314 53L338 53L338 119"/>
+<polygon class="blu" points="300,122 376,122 380,222 296,222"/>
+<text x="338" y="142" text-anchor='middle' class='s'>Language</text>
+<text x="338" y="159" text-anchor='middle' class='s'>decoder</text>
+<text x="338" y="176" text-anchor='middle'>(VLM)</text>
+<rect x="306" y="187" width="64" height="24" rx="5" class="lora"/>
+<text x="312" y="204" class='s'>LoRA</text>
+<image href="img/fire.png" x="351" y="191" width="16" height="16"/>
+<path class="ar" d="M338 224L338 244"/>
+<text x="338" y="260" text-anchor='middle' class='s'>caption</text>
+<text x="338" y="276" text-anchor='middle' class='s'>or answer</text>
+<path class="ar" d="M130 300L139 300"/>
+<rect x="142" y="276" width="12" height="12" rx="0" class="tan"/><rect x="142" y="288" width="12" height="12" rx="0" class="tan"/><rect x="142" y="300" width="12" height="12" rx="0" class="tan"/><rect x="142" y="312" width="12" height="12" rx="0" class="tan"/>
+<path class="ar" d="M156 300L167 300"/>
+<rect x="170" y="278" width="98" height="44" rx="5" class="grn"/>
+<text x="178" y="297" class='s'>Pool +</text>
+<text x="178" y="313" class='s'>projection</text>
+<image href="img/fire.png" x="247" y="284" width="16" height="16"/>
+<path class="ar" d="M270 300L281 300"/>
+<rect x="284" y="294" width="12" height="12" rx="0" class="grn"/><rect x="296" y="294" width="12" height="12" rx="0" class="grn"/><rect x="308" y="294" width="12" height="12" rx="0" class="grn"/><rect x="320" y="294" width="12" height="12" rx="0" class="grn"/>
+<path class="ar" d="M290 293L290 236L169 236L169 207"/>
+<text x="230" y="253" text-anchor='middle' class='s'>K, V</text>
+</svg>
+      <div class="side">
+      <img src="img/scene.jpg" width="450" height="355" loading="lazy" alt="SAR image of an industrial waterfront">
+      <p class="note"><q>An industrial area with roads, shipping containers, rail tracks, and a waterway with docked boats.</q></p>
+      <ul class="chips"><li>Qwen3-VL-4B</li><li>InternVL3.5-4B</li></ul>
+      <p class="key"><span><img src="img/fire.png" width="18" height="18" alt=""> trained</span><span><img src="img/ice.png" width="18" height="18" alt=""> frozen</span></p>
+    </div></figure>
+
+    <h2>CASE gives the strongest captioning across four corpora and two VLMs</h2>
+    <div class="two">
+      <figure class="panel rank"><h3>Mean rank over 64 comparisons<br>4 corpora &times; 2 VLMs &times; 8 metrics<br><span>Lower is better. CASE is first in 49.</span></h3>
+        <dl class="bars"><dt>CASE</dt><dd><i style="width:27.8%;background:#1f618d"></i>1.27</dd><dt>CASE (SCAR only)</dt><dd><i style="width:50.2%;background:#d6a23c"></i>2.29</dd><dt>Vanilla VLM</dt><dd><i style="width:59.2%;background:#a8acb4"></i>2.70</dd><dt>SARMAE</dt><dd><i style="width:82.0%;background:#b0541e"></i>3.74</dd></dl></figure>
+      <figure class="panel"><h3>CIDEr <span>(each axis: lowest to highest)</span></h3>
+        <svg viewBox="0 0 360 296" role="img" aria-label="CIDEr of four encoders in eight settings. CASE is highest in all eight." class='chart'>
+<polygon class="gr" points="189.2,127.8 202.2,140.8 202.2,159.2 189.2,172.2 170.8,172.2 157.8,159.2 157.8,140.8 170.8,127.8"/>
+<polygon class="gr" points="203,94.6 235.4,127 235.4,173 203,205.4 157,205.4 124.6,173 124.6,127 157,94.6"/>
+<polygon class="gr" points="216.7,61.3 268.7,113.3 268.7,186.7 216.7,238.7 143.3,238.7 91.3,186.7 91.3,113.3 143.3,61.3"/>
+<path class="gr" d="M180 150L216.7 61.3"/>
+<path class="gr" d="M180 150L268.7 113.3"/>
+<path class="gr" d="M180 150L268.7 186.7"/>
+<path class="gr" d="M180 150L216.7 238.7"/>
+<path class="gr" d="M180 150L143.3 238.7"/>
+<path class="gr" d="M180 150L91.3 186.7"/>
+<path class="gr" d="M180 150L91.3 113.3"/>
+<path class="gr" d="M180 150L143.3 61.3"/>
+<polygon points="216.7,61.3 268.7,113.3 268.7,186.7 216.7,238.7 143.3,238.7 91.3,186.7 91.3,113.3 143.3,61.3" fill="#1f618d" fill-opacity=".14" stroke="#1f618d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="216.7" cy="61.3" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="268.7" cy="113.3" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="268.7" cy="186.7" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="216.7" cy="238.7" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="143.3" cy="238.7" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="91.3" cy="186.7" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="91.3" cy="113.3" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="143.3" cy="61.3" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<polygon points="212.1,72.5 226.9,130.6 235.7,173.1 208.5,218.7 164,188.7 157.8,159.2 91.9,113.5 146.7,69.6" fill="none" fill-opacity=".14" stroke="#d6a23c" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="210.7,76 240,125.1 202.2,159.2 189.2,172.2 168.5,177.8 145.6,164.2 117.6,124.2 153.7,86.4" fill="none" fill-opacity=".14" stroke="#a8acb4" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="189.2,127.8 202.2,140.8 210.2,162.5 205.8,212.2 170.8,172.2 109.6,179.2 157.8,140.8 170.8,127.8" fill="none" fill-opacity=".14" stroke="#b0541e" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="ax"><title>CASE: 153.21
+CASE (SCAR): 150.58
+Vanilla VLM: 149.77
+SARMAE: 137.60</title><circle cx="216.7" cy="61.3" r="16" fill="transparent"/><text x="246.7" y="35.3" text-anchor='middle' class='s'>SARLANG-1M</text><text x="246.7" y="51.3" text-anchor='middle' class='v'>153.21</text></g>
+<g class="ax"><title>CASE: 73.87
+CASE (SCAR): 70.14
+Vanilla VLM: 71.31
+SARMAE: 67.93</title><circle cx="268.7" cy="113.3" r="16" fill="transparent"/><text x="276.7" y="107.3" class='s'>FSAR-Cap</text><text x="276.7" y="123.3" class='v'>73.87</text></g>
+<g class="ax"><title>CASE: 131.92
+CASE (SCAR): 127.70
+Vanilla VLM: 123.41
+SARMAE: 124.44</title><circle cx="268.7" cy="186.7" r="16" fill="transparent"/><text x="276.7" y="188.7" class='s'>SARVLM-1M</text><text x="276.7" y="204.7" class='v'>131.92</text></g>
+<g class="ax"><title>CASE: 725.08
+CASE (SCAR): 721.17
+Vanilla VLM: 712.05
+SARMAE: 719.90</title><circle cx="216.7" cy="238.7" r="16" fill="transparent"/><text x="246.7" y="258.7" text-anchor='middle' class='s'>SAR-Text</text><text x="246.7" y="274.7" text-anchor='middle' class='v'>725.08</text></g>
+<g class="ax"><title>CASE: 695.60
+CASE (SCAR): 689.50
+Vanilla VLM: 688.18
+SARMAE: 687.49</title><circle cx="143.3" cy="238.7" r="16" fill="transparent"/><text x="113.3" y="258.7" text-anchor='middle' class='s'>SAR-Text</text><text x="113.3" y="274.7" text-anchor='middle' class='v'>695.60</text></g>
+<g class="ax"><title>CASE: 118.48
+CASE (SCAR): 116.30
+Vanilla VLM: 116.70
+SARMAE: 117.88</title><circle cx="91.3" cy="186.7" r="16" fill="transparent"/><text x="83.3" y="188.7" text-anchor='end' class='s'>SARVLM-1M</text><text x="83.3" y="204.7" text-anchor='end' class='v'>118.48</text></g>
+<g class="ax"><title>CASE: 61.82
+CASE (SCAR): 61.71
+Vanilla VLM: 56.73
+SARMAE: 48.96</title><circle cx="91.3" cy="113.3" r="16" fill="transparent"/><text x="83.3" y="107.3" text-anchor='end' class='s'>FSAR-Cap</text><text x="83.3" y="123.3" text-anchor='end' class='v'>61.82</text></g>
+<g class="ax"><title>CASE: 142.91
+CASE (SCAR): 137.68
+Vanilla VLM: 127.16
+SARMAE: 101.19</title><circle cx="143.3" cy="61.3" r="16" fill="transparent"/><text x="113.3" y="35.3" text-anchor='middle' class='s'>SARLANG-1M</text><text x="113.3" y="51.3" text-anchor='middle' class='v'>142.91</text></g><text x="0" y="16" class='s dim'>Qwen3-VL</text><text x="360" y="16" text-anchor='end' class='s dim'>InternVL3.5</text>
+</svg>
+        <ul class="lines"><li><i style="background:#1f618d;height:4px"></i>CASE</li><li><i style="background:#d6a23c"></i>CASE (SCAR)</li><li><i style="background:#a8acb4"></i>Vanilla VLM</li><li><i style="background:#b0541e"></i>SARMAE</li></ul>
+        <details><summary>All CIDEr values</summary><div class="scroll"><table><thead><tr><td></td><th colspan="2" scope="colgroup">SARLANG-1M</th><th colspan="2" scope="colgroup">FSAR-Cap</th><th colspan="2" scope="colgroup">SARVLM-1M</th><th colspan="2" scope="colgroup">SAR-Text</th></tr><tr><td></td><th scope="col">Qwen3-VL</th><th scope="col">InternVL3.5</th><th scope="col">Qwen3-VL</th><th scope="col">InternVL3.5</th><th scope="col">Qwen3-VL</th><th scope="col">InternVL3.5</th><th scope="col">Qwen3-VL</th><th scope="col">InternVL3.5</th></tr></thead><tbody><tr><th scope="row">Vanilla VLM</th><td>127.16</td><td>149.77</td><td>56.73</td><td>71.31</td><td>116.70</td><td>123.41</td><td>688.18</td><td>712.05</td></tr><tr><th scope="row">SARMAE</th><td>101.19</td><td>137.60</td><td>48.96</td><td>67.93</td><td>117.88</td><td>124.44</td><td>687.49</td><td>719.90</td></tr><tr><th scope="row">CASE (SCAR)</th><td>137.68</td><td>150.58</td><td>61.71</td><td>70.14</td><td>116.30</td><td>127.70</td><td>689.50</td><td>721.17</td></tr><tr><th scope="row">CASE</th><td><b>142.91</b></td><td><b>153.21</b></td><td><b>61.82</b></td><td><b>73.87</b></td><td><b>118.48</b></td><td><b>131.92</b></td><td><b>695.60</b></td><td><b>725.08</b></td></tr></tbody></table></div></details></figure>
+    </div>
+
+    <h2>With CASE, the VLM describes what the radar image shows</h2>
+    <div class="caps panel">
+    <span class="hd"></span><span class="hd">Reference</span><span class="hd">Vanilla VLM</span><span class="hd c">CASE</span>
+    <img src="img/turbine.jpg" width="296" height="296" loading="lazy" alt="SAR image of a wind turbine"><p data-l="Reference"><b class="g">Wind turbines</b> situated in a desert landscape with sparse vegetation.</p><p data-l="Vanilla VLM">…a desert landscape with a <b class="a">winding dirt path</b> and sparse vegetation.</p><p data-l="CASE" class="c">A <b class="g">wind turbine</b> is situated in a desert landscape with sparse vegetation.</p>
+    <img src="img/bridges.jpg" width="296" height="296" loading="lazy" alt="SAR image of a river with two bridges"><p data-l="Reference">…a river flowing through a town, with <b class="g">two bridges</b> crossing it…</p><p data-l="Vanilla VLM">…with <b class="a">a bridge</b> crossing it in the top-center region.</p><p data-l="CASE" class="c">The river flows through the town, with <b class="g">two bridges</b> crossing it…</p>
+    <img src="img/port.jpg" width="296" height="176" loading="lazy" alt="SAR image of a port"><p data-l="Reference">An industrial waterfront area with <b class="g">docked ships and storage tanks</b>.</p><p data-l="Vanilla VLM">Aerial view of a harbor with <b class="a">a boat and a boat</b></p><p data-l="CASE" class="c">…a port with <b class="g">docked ships and storage tanks</b>.</p>
+  </div>
+    <div class="gap"><div class="two">
+    <div class="panel vqa"><img src="img/vqa_ships.jpg" width="300" height="300" loading="lazy" alt="SAR image for the question"><div><p>How many ships are there in the picture?</p><ul><li>Vanilla VLM<b class="a">✗ 6</b></li><li>SARMAE<b class="a">✗ 4</b></li><li class="c">CASE<b class="g">✓ 10</b></li></ul></div></div>
+    <div class="panel vqa"><img src="img/vqa_bridge.jpg" width="300" height="300" loading="lazy" alt="SAR image for the question"><div><p>Where is the bridge positioned in the image?</p><ul><li>Vanilla VLM<b class="a">✗ center</b></li><li>SARMAE<b class="a">✗ right</b></li><li class="c">CASE<b class="g">✓ bottom</b></li></ul></div></div>
+  </div></div>
+
+    <h2>One frozen encoder leads segmentation and major classification settings</h2>
+    <div class="two">
+      <figure class="panel"><h3>Linear heads <span>(each axis: lowest to highest)</span></h3>
+        <svg viewBox="0 0 360 310" role="img" aria-label="Linear heads on five frozen encoders in seven settings. CASE is highest in five; SAR-JEPA is highest on MSTAR." class='chart'>
+<polygon class="gr" points="180,132 198.8,141 203.4,161.3 190.4,177.6 169.6,177.6 156.6,161.3 161.2,141"/>
+<polygon class="gr" points="180,96 226.9,118.6 238.5,169.4 206,210.1 154,210.1 121.5,169.4 133.1,118.6"/>
+<polygon class="gr" points="180,60 255.1,96.1 273.6,177.4 221.7,242.5 138.3,242.5 86.4,177.4 104.9,96.1"/>
+<path class="gr" d="M180 156L180 60"/>
+<path class="gr" d="M180 156L255.1 96.1"/>
+<path class="gr" d="M180 156L273.6 177.4"/>
+<path class="gr" d="M180 156L221.7 242.5"/>
+<path class="gr" d="M180 156L138.3 242.5"/>
+<path class="gr" d="M180 156L86.4 177.4"/>
+<path class="gr" d="M180 156L104.9 96.1"/>
+<polygon points="180,60 255.1,96.1 268.3,176.2 220.5,240 138.3,242.5 86.4,177.4 104.9,96.1" fill="#1f618d" fill-opacity=".14" stroke="#1f618d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="180" cy="60" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="255.1" cy="96.1" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="268.3" cy="176.2" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="220.5" cy="240" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="138.3" cy="242.5" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="86.4" cy="177.4" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<circle cx="104.9" cy="96.1" r="3.6" fill="#1f618d" stroke="#fff" stroke-width="1.2"/>
+<polygon points="180,87.6 250.8,99.5 258,173.8 214,226.5 159.7,198.2 131.2,167.1 135.2,120.2" fill="none" fill-opacity=".14" stroke="#d6a23c" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="180,99.5 227.8,117.9 227.8,166.9 203.6,205.1 165,187.1 110.3,171.9 132.1,117.8" fill="none" fill-opacity=".14" stroke="#b0541e" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="180,107.8 198.8,141 273.6,177.4 221.7,242.5 161.8,193.7" fill="none" fill-opacity=".14" stroke="#3c9682" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="180,132 218.4,125.4 203.4,161.3 190.4,177.6 169.6,177.6 156.6,161.3 161.2,141" fill="none" fill-opacity=".14" stroke="#a8acb4" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="ax"><title>CASE: 90.69
+CASE (SCAR): 89.50
+SARMAE: 88.99
+SAR-JEPA: 88.63
+MAE: 87.59</title><circle cx="180" cy="60" r="16" fill="transparent"/><text x="180" y="16" text-anchor='middle' class='s'>FUSAR-Ship</text><text x="180" y="32" text-anchor='middle'>40-shot</text><text x="180" y="48" text-anchor='middle' class='v'>90.69</text></g>
+<g class="ax"><title>CASE: 93.05
+CASE (SCAR): 92.90
+SARMAE: 92.09
+SAR-JEPA: 91.07
+MAE: 91.76</title><circle cx="255.1" cy="96.1" r="16" fill="transparent"/><text x="263.1" y="82.1" class='s'>FUSAR-Ship</text><text x="263.1" y="98.1">30%</text><text x="263.1" y="114.1" class='v'>93.05</text></g>
+<g class="ax"><title>CASE: 79.94
+CASE (SCAR): 77.64
+SARMAE: 70.91
+SAR-JEPA: 81.11
+MAE: 65.49</title><circle cx="273.6" cy="177.4" r="16" fill="transparent"/><text x="281.6" y="177.4" class='s'>MSTAR</text><text x="281.6" y="193.4">40-shot</text><text x="281.6" y="209.4" class='v'>79.94 <tspan class="jx" dx="3">81.11</tspan></text></g>
+<g class="ax"><title>CASE: 85.11
+CASE (SCAR): 82.32
+SARMAE: 77.89
+SAR-JEPA: 85.62
+MAE: 72.22</title><circle cx="221.7" cy="242.5" r="16" fill="transparent"/><text x="225.7" y="258.5" class='s'>MSTAR</text><text x="225.7" y="274.5">30%</text><text x="225.7" y="290.5" class='v'>85.11 <tspan class="jx" dx="3">85.62</tspan></text></g>
+<g class="ax"><title>CASE: 71.17
+CASE (SCAR): 68.00
+SARMAE: 67.21
+SAR-JEPA: 67.68
+MAE: 66.53</title><circle cx="138.3" cy="242.5" r="16" fill="transparent"/><text x="134.3" y="258.5" text-anchor='end' class='s'>SAR-ACD</text><text x="134.3" y="274.5" text-anchor='end'>30%</text><text x="134.3" y="290.5" text-anchor='end' class='v'>71.17</text></g>
+<g class="ax"><title>CASE: 46.45
+CASE (SCAR): 44.97
+SARMAE: 45.66
+SAR-JEPA: not reported
+MAE: 44.13</title><circle cx="86.4" cy="177.4" r="16" fill="transparent"/><text x="78.4" y="177.4" text-anchor='end' class='s'>PolSAR-Seg</text><text x="78.4" y="193.4" text-anchor='end'>mIoU</text><text x="78.4" y="209.4" text-anchor='end' class='v'>46.45</text></g>
+<g class="ax"><title>CASE: 64.36
+CASE (SCAR): 59.78
+SARMAE: 60.24
+SAR-JEPA: not reported
+MAE: 55.83</title><circle cx="104.9" cy="96.1" r="16" fill="transparent"/><text x="96.9" y="82.1" text-anchor='end' class='s'>PolSAR-Seg</text><text x="96.9" y="98.1" text-anchor='end'>water</text><text x="96.9" y="114.1" text-anchor='end' class='v'>64.36</text></g>
+</svg>
+        <ul class="lines"><li><i style="background:#1f618d;height:4px"></i>CASE</li><li><i style="background:#d6a23c"></i>CASE (SCAR)</li><li><i style="background:#b0541e"></i>SARMAE</li><li><i style="background:#3c9682"></i>SAR-JEPA</li><li><i style="background:#a8acb4"></i>MAE</li></ul>
+        <details><summary>All values (%)</summary><div class="scroll"><table><thead><tr><td></td><th colspan="2" scope="colgroup">FUSAR-Ship</th><th colspan="2" scope="colgroup">MSTAR</th><th colspan="1" scope="colgroup">SAR-ACD</th><th colspan="2" scope="colgroup">PolSAR-Seg</th></tr><tr><td></td><th scope="col">40-shot</th><th scope="col">30%</th><th scope="col">40-shot</th><th scope="col">30%</th><th scope="col">30%</th><th scope="col">mIoU</th><th scope="col">water</th></tr></thead><tbody><tr><th scope="row">MAE</th><td>87.59</td><td>91.76</td><td>65.49</td><td>72.22</td><td>66.53</td><td>44.13</td><td>55.83</td></tr><tr><th scope="row">SAR-JEPA</th><td>88.63</td><td>91.07</td><td><b>81.11</b></td><td><b>85.62</b></td><td>67.68</td><td>n/a</td><td>n/a</td></tr><tr><th scope="row">SARMAE</th><td>88.99</td><td>92.09</td><td>70.91</td><td>77.89</td><td>67.21</td><td>45.66</td><td>60.24</td></tr><tr><th scope="row">CASE (SCAR)</th><td>89.50</td><td>92.90</td><td>77.64</td><td>82.32</td><td>68.00</td><td>44.97</td><td>59.78</td></tr><tr><th scope="row">CASE</th><td><b>90.69</b></td><td><b>93.05</b></td><td>79.94</td><td>85.11</td><td><b>71.17</b></td><td><b>46.45</b></td><td><b>64.36</b></td></tr></tbody></table></div></details></figure>
+      <figure class="panel stack"><svg viewBox="0 0 360 142" role="img" aria-label="The frozen CASE encoder feeds one trained linear head for classification and one for segmentation.">
+<image href="img/seg_sar.jpg" x="0.5" y="28" width="76" height="76" preserveAspectRatio="none"/><rect x="0.5" y="28" width="76" height="76" class="bd"/>
+<path class="ar" d="M79 66L91 66"/>
+<polygon class="tan" points="94,28 168,39 168,93 94,104"/>
+<text x="131" y="65" text-anchor='middle' class='s'>CASE</text>
+<text x="131" y="82" text-anchor='middle' class='s'>encoder</text>
+<image href="img/ice.png" x="97" y="34" width="15" height="15"/>
+<path class="ar" d="M170 56L187 31"/>
+<path class="ar" d="M170 76L187 101"/>
+<path class="ar" d="M253 28L264 28"/>
+<path class="ar" d="M253 104L274 104"/>
+<rect x="190" y="12" width="61" height="32" rx="5" class="grn"/>
+<text x="196" y="33" class='s'>head</text>
+<image href="img/fire.png" x="231" y="20" width="15" height="15"/>
+<rect x="190" y="88" width="61" height="32" rx="5" class="grn"/>
+<text x="196" y="109" class='s'>head</text>
+<image href="img/fire.png" x="231" y="96" width="15" height="15"/>
+<rect x="267" y="4" width="92" height="48" rx="5" class="outb"/>
+<text x="313" y="24" text-anchor='middle'>ship, vehicle,</text>
+<text x="313" y="41" text-anchor='middle'>aircraft</text>
+<image href="img/seg_case.png" x="277" y="68" width="72" height="72" preserveAspectRatio="none"/><rect x="277" y="68" width="72" height="72" class="bd"/>
+</svg><div><h3>Segmentation <span>(AIR-PolSAR-Seg)</span></h3><div class="seg"><span class="hd">SAR</span><span class="hd">Truth</span><span class="hd c">CASE</span><span class="hd">SARMAE</span><span class="hd">MAE</span><img src="img/seg_sar.jpg" width="240" height="240" loading="lazy" alt="SAR, scene 1"><img src="img/seg_gt.png" width="240" height="240" loading="lazy" alt="Truth, scene 1"><img src="img/seg_case.png" width="240" height="240" loading="lazy" alt="CASE, scene 1"><img src="img/seg_sarmae.png" width="240" height="240" loading="lazy" alt="SARMAE, scene 1"><img src="img/seg_mae.png" width="240" height="240" loading="lazy" alt="MAE, scene 1"><img src="img/seg2_sar.jpg" width="240" height="240" loading="lazy" alt="SAR, scene 2"><img src="img/seg2_gt.png" width="240" height="240" loading="lazy" alt="Truth, scene 2"><img src="img/seg2_case.png" width="240" height="240" loading="lazy" alt="CASE, scene 2"><img src="img/seg2_sarmae.png" width="240" height="240" loading="lazy" alt="SARMAE, scene 2"><img src="img/seg2_mae.png" width="240" height="240" loading="lazy" alt="MAE, scene 2"></div>
+    <p class="legend"><span class="sw"><i style="background:#0000ff"></i>Industrial</span><span class="sw"><i style="background:#00ff00"></i>Natural</span><span class="sw"><i style="background:#00ffff"></i>Water</span><span class="sw"><i style="background:#ff0000"></i>Land use</span><span class="sw"><i style="background:#ffff00"></i>Housing</span><span class="sw"><i style="background:#ff00ff"></i>Other</span></p></div></figure>
+    </div>
+
+    <h2 id="poster">WACV 2027 poster</h2>
+    <a class="poster" href="WACV27_CASE_Poster.pdf"><img src="poster_wacv.jpg" width="2400" height="1200" loading="lazy"
+      alt="The WACV 2027 poster: why radar images are hard to interpret, what prior SAR pretraining lacks, how CASE is pretrained, how CAFM connects it to a vision-language model, captioning and VQA results with examples, classification and segmentation results, and takeaways."></a>
+    <a class="btn" href="WACV27_CASE_Poster.pdf">Open the WACV poster (PDF, 1.2 MB)</a>
     <ul class="when">
-      <li><strong>Monday, 7 December 2026, 14:15 to 17:45 PST</strong></li>
-      <li>Poster Hall (Hall ABC), Moscone South, San Francisco</li>
-      <li>Session IN13C: AI Foundation Models for Earth, Space, and Planetary Sciences II</li>
+      <li><strong>Wednesday, 6 January 2027, 14:03 EST</strong></li>
+      <li>Grand Ballroom Salon VI, Orlando, Florida</li>
+      <li>Oral Session 2F: Remote Sensing &amp; RF/Radar Sensing</li>
     </ul>
 
-    <h2>Contact</h2>
-    <section class="card">
-      <h3>Anurag Nihal</h3>
-      <p class="role">Presenter, University of Houston</p>
-      <ul class="links">
-        <li><a href="mailto:anihal@cougarnet.uh.edu"><span class="k">Email</span><span class="v">anihal@cougarnet.uh.edu</span></a></li>
-        <li><a href="https://www.linkedin.com/in/nihalanurag"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/nihalanurag</span></a></li>
-        <li><a href="https://nihalanurag.github.io"><span class="k">Website</span><span class="v">nihalanurag.github.io</span></a></li>
+    <h2>AGU26 poster</h2>
+    <div class="small">
+      <a class="poster" href="AGU26_CASE_Poster.pdf"><img src="poster.jpg" width="1800" height="1800" loading="lazy"
+        alt="The AGU26 poster, with a roadmap toward disaster damage assessment."></a>
+      <ul class="when">
+        <li><strong>Monday, 7 December 2026, 14:15 to 17:45 PST</strong></li>
+        <li>Poster Hall (Hall ABC), Moscone South, San Francisco</li>
+        <li>Session IN13C: AI Foundation Models for Earth, Space, and Planetary Sciences II</li>
+        <li><a href="AGU26_CASE_Poster.pdf">Open the AGU26 poster (PDF, 1.1 MB)</a></li>
       </ul>
-    </section>
-    <section class="card">
-      <h3>Structures and Artificial Intelligence Lab (SAIL)</h3>
-      <p class="role">University of Houston</p>
-      <ul class="links">
-        <li><a href="https://sail.cive.uh.edu/"><span class="k">Lab website</span><span class="v">sail.cive.uh.edu</span></a></li>
-        <li><a href="https://www.linkedin.com/company/structures-and-artificial-intelligence-lab-houston"><span class="k">Lab LinkedIn</span><span class="v">SAIL on LinkedIn</span></a></li>
-      </ul>
-    </section>
+    </div>
 
-    <p class="note">Listed in the AGU26 program as &ldquo;Pretraining a Text-Aligned SAR-Specific (TASS) Vision Encoder for Diverse Semantic Interpretation Tasks&rdquo;. TASS is named CASE in the poster.</p>
+    <h2 id="cite">Cite</h2>
+    <pre id="bib">@inproceedings{nihal2027case,
+  title     = {CASE: Learning Caption-Aligned SAR Encodings for Generalized Semantics},
+  author    = {Nihal, Anurag and Singh, Deepank and Hoskere, Vedhus},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</pre>
+    <button class="copy" type="button">Copy</button>
+
+    <h2 id="contact">Contact</h2>
+    <div class="two">
+      <section class="card">
+        <h3>Anurag Nihal</h3>
+        <p class="role">Presenter, University of Houston</p>
+        <ul class="links">
+          <li><a href="mailto:anihal@cougarnet.uh.edu"><span class="k">Email</span><span class="v">anihal@cougarnet.uh.edu</span></a></li>
+          <li><a href="https://www.linkedin.com/in/nihalanurag"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/nihalanurag</span></a></li>
+          <li><a href="https://nihalanurag.github.io"><span class="k">Website</span><span class="v">nihalanurag.github.io</span></a></li>
+        </ul>
+      </section>
+      <section class="card">
+        <h3>Structures and Artificial Intelligence Lab (SAIL)</h3>
+        <p class="role">University of Houston</p>
+        <ul class="links">
+          <li><a href="https://sail.cive.uh.edu/"><span class="k">Lab website</span><span class="v">sail.cive.uh.edu</span></a></li>
+          <li><a href="https://www.linkedin.com/company/structures-and-artificial-intelligence-lab-houston"><span class="k">Lab LinkedIn</span><span class="v">SAIL on LinkedIn</span></a></li>
+        </ul>
+      </section>
+    </div>
   </div>
 </main>
 <footer class="credits">
   <div class="wrap">
+    <p>Listed in the AGU26 program as &ldquo;Pretraining a Text-Aligned SAR-Specific (TASS) Vision Encoder for Diverse Semantic Interpretation Tasks&rdquo;. TASS is named CASE in the posters.</p>
     <p id="nasa-disclaimer">* The material contained in this document is based upon work supported by a National Aeronautics and Space Administration (NASA) grant or cooperative agreement. Any opinions, findings, conclusions or recommendations expressed in this material are those of the author and do not necessarily reflect the views of NASA.</p>
-    <p>Data: the building-scale SAR imagery includes copyrighted material of Capella. All rights reserved. This work utilized data made available through the NASA Commercial Satellite Data Acquisition (CSDA) program. Optical imagery: Maxar Open Data Program (CC BY-NC 4.0) and Singh, Hoskere, and Milillo (arXiv:2412.04664).</p>
+    <p>Data in the AGU26 poster: the building-scale SAR imagery includes copyrighted material of Capella. All rights reserved. This work utilized data made available through the NASA Commercial Satellite Data Acquisition (CSDA) program. Optical imagery: Maxar Open Data Program (CC BY-NC 4.0) and Singh, Hoskere, and Milillo (arXiv:2412.04664).</p>
   </div>
 </footer>
+<script>
+  document.querySelector(".copy").addEventListener("click", async e => {
+    const b = e.currentTarget, p = document.getElementById("bib");
+    try { await navigator.clipboard.writeText(p.textContent); b.textContent = "Copied"; }
+    catch { getSelection().selectAllChildren(p); b.textContent = "Selected, press Ctrl+C"; }
+    setTimeout(() => { b.textContent = "Copy"; }, 2000);
+  });
+</script>
 </body>
 </html>
